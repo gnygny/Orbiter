@@ -291,8 +291,7 @@ impl Plugin for KnomVst3 {
     const AUDIO_IO_LAYOUTS: &'static [AudioIOLayout] = &[AudioIOLayout {
         main_input_channels: None,
         main_output_channels: NonZeroU32::new(2),
-        aux_input_ports: &[],
-        aux_output_ports: &[],
+        ..AudioIOLayout::const_default()
     }];
 
     const MIDI_INPUT: MidiConfig = MidiConfig::Basic;
