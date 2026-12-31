@@ -1,0 +1,136 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --monk-chassis: #e8e5df;
+  --monk-bg: #f1efe9;
+  --monk-panel: #f7f5f0;
+  --monk-panel-elevated: #ffffff;
+  --monk-well: #dedad1;
+  --monk-border: rgba(34, 30, 26, 0.14);
+  --monk-border-strong: rgba(34, 30, 26, 0.24);
+  --monk-text: #1b1815;
+  --monk-text-muted: #5a524a;
+  --monk-text-dim: #797067;
+  --monk-accent: #c85a2e;
+  --monk-accent-soft: rgba(200, 90, 46, 0.14);
+  --monk-led-off: rgba(34, 30, 26, 0.08);
+  --monk-knob-top: #d6d0c5;
+  --monk-knob-rim: #9f968a;
+  --monk-knob-mark: #1b1815;
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+}
+
+.dark {
+  --monk-chassis: #0d0c0b;
+  --monk-bg: #121110;
+  --monk-panel: #181614;
+  --monk-panel-elevated: #211e1b;
+  --monk-well: #0c0b0a;
+  --monk-border: rgba(240, 232, 220, 0.09);
+  --monk-border-strong: rgba(240, 232, 220, 0.18);
+  --monk-text: #f0ece5;
+  --monk-text-muted: #a69e94;
+  --monk-text-dim: #7a736b;
+  --monk-accent: #e06c3f;
+  --monk-accent-soft: rgba(224, 108, 63, 0.16);
+  --monk-led-off: rgba(240, 232, 220, 0.055);
+  --monk-knob-top: #3e3933;
+  --monk-knob-rim: #665f56;
+  --monk-knob-mark: #f5efe7;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--monk-chassis);
+  color: var(--monk-text);
+}
+
+.font-display {
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom hairline scrollbars for studio panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--monk-border-strong);
+  border-radius: 9999px;
+}
+
+/* Subtle dot-matrix studio chassis background texture */
+.chassis-texture {
+  background-image: radial-gradient(circle at 1px 1px, var(--monk-border) 0.75px, transparent 0);
+  background-size: 10px 10px;
+}
+
+/* Touchplate capacitive keybed lines */
+.touchplate-grooves {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 3px,
+    rgba(240, 232, 220, 0.07) 3px,
+    rgba(240, 232, 220, 0.07) 4px
+  );
+}
+
+:root:not(.dark) .touchplate-grooves {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 3px,
+    rgba(27, 24, 21, 0.07) 3px,
+    rgba(27, 24, 21, 0.07) 4px
+  );
+}
+
+/* Range inputs styled cleanly */
+input[type='range'].monk-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].monk-range::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--monk-border-strong);
+}
+
+input[type='range'].monk-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4.5px;
+  border-radius: 999px;
+  background: var(--monk-accent);
+  border: 1.5px solid var(--monk-panel);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
