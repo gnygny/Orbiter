@@ -1,20 +1,20 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { Download, Heart, Plus, Search, Upload, X } from 'lucide-react';
 import { getScaleById } from '../synth/scales';
-import { PRESET_CATEGORIES, type MonkPatch, type PresetCategory } from '../synth/types';
+import { PRESET_CATEGORIES, type KnomPatch, type PresetCategory } from '../synth/types';
 import { safeFilename, triggerDownload } from '../synth/wavEncoder';
 
 interface PresetDrawerProps {
   open: boolean;
-  presets: MonkPatch[];
-  userPresets: MonkPatch[];
+  presets: KnomPatch[];
+  userPresets: KnomPatch[];
   favorites: string[];
   activeId: string;
-  currentPatch: MonkPatch;
-  onSelect: (patch: MonkPatch) => void;
+  currentPatch: KnomPatch;
+  onSelect: (patch: KnomPatch) => void;
   onToggleFavorite: (id: string) => void;
   onSaveUserPreset: (name: string) => void;
-  onImportPreset: (patch: MonkPatch) => void;
+  onImportPreset: (patch: KnomPatch) => void;
   onClose: () => void;
 }
 
@@ -61,7 +61,7 @@ export function PresetDrawer({
 
   const handleExportCurrent = () => {
     const blob = new Blob([JSON.stringify(currentPatch, null, 2)], { type: 'application/json' });
-    triggerDownload(blob, `${safeFilename(currentPatch.name)}.monk.json`);
+    triggerDownload(blob, `${safeFilename(currentPatch.name)}.knom.json`);
   };
 
   const handleImportFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -70,9 +70,9 @@ export function PresetDrawer({
     if (!file) return;
     try {
       const text = await file.text();
-      const parsed = JSON.parse(text) as MonkPatch;
+      const parsed = JSON.parse(text) as KnomPatch;
       if (!parsed.name || !Array.isArray(parsed.clusters) || parsed.clusters.length !== 3) {
-        setImportError('Invalid .monk preset file format.');
+        setImportError('Invalid .knom preset file format.');
         return;
       }
       onImportPreset({ ...parsed, id: `user-${Date.now()}`, isUser: true });
@@ -89,38 +89,38 @@ export function PresetDrawer({
         role="dialog"
         aria-label="Preset library"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[540px] h-full flex flex-col bg-[var(--monk-panel)] border-l border-[var(--monk-border-strong)] shadow-2xl"
+        className="w-full max-w-[540px] h-full flex flex-col bg-[var(--knom-panel)] border-l border-[var(--knom-border-strong)] shadow-2xl"
       >
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--monk-border)]">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--knom-border)]">
           <div>
-            <h2 className="font-display text-base font-semibold text-[var(--monk-text)]">
+            <h2 className="font-display text-base font-semibold text-[var(--knom-text)]">
               Preset Library
             </h2>
-            <p className="text-xs text-[var(--monk-text-muted)]">
-              {presets.length} factory patches · {userPresets.length} saved · .monk JSON import &amp; export
+            <p className="text-xs text-[var(--knom-text-muted)]">
+              {presets.length} factory patches · {userPresets.length} saved · .knom JSON import &amp; export
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close preset library"
-            className="p-2 rounded border border-[var(--monk-border)] text-[var(--monk-text-muted)] hover:text-[var(--monk-text)]"
+            className="p-2 rounded border border-[var(--knom-border)] text-[var(--knom-text-muted)] hover:text-[var(--knom-text)]"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Search & Save row */}
-        <div className="p-4 space-y-3 border-b border-[var(--monk-border)]">
+        <div className="p-4 space-y-3 border-b border-[var(--knom-border)]">
           <div className="relative">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--monk-text-dim)]" />
+            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--knom-text-dim)]" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by name, scale, voice, or world..."
               aria-label="Search presets"
-              className="w-full h-9 pl-9 pr-3 rounded-md bg-[var(--monk-well)] border border-[var(--monk-border)] text-sm text-[var(--monk-text)] placeholder:text-[var(--monk-text-dim)] focus-visible:outline-2 focus-visible:outline-[var(--monk-accent)]"
+              className="w-full h-9 pl-9 pr-3 rounded-md bg-[var(--knom-well)] border border-[var(--knom-border)] text-sm text-[var(--knom-text)] placeholder:text-[var(--knom-text-dim)] focus-visible:outline-2 focus-visible:outline-[var(--knom-accent)]"
             />
           </div>
 
@@ -131,7 +131,7 @@ export function PresetDrawer({
               onChange={(e) => setSaveName(e.target.value)}
               placeholder="Save current patch as..."
               aria-label="New preset name"
-              className="flex-1 h-8 px-2.5 rounded bg-[var(--monk-well)] border border-[var(--monk-border)] text-xs text-[var(--monk-text)] placeholder:text-[var(--monk-text-dim)]"
+              className="flex-1 h-8 px-2.5 rounded bg-[var(--knom-well)] border border-[var(--knom-border)] text-xs text-[var(--knom-text)] placeholder:text-[var(--knom-text-dim)]"
             />
             <button
               type="button"
@@ -140,7 +140,7 @@ export function PresetDrawer({
                 onSaveUserPreset(name);
                 setSaveName('');
               }}
-              className="flex items-center gap-1 h-8 px-3 rounded bg-[var(--monk-accent)] text-white text-xs font-medium hover:opacity-90 whitespace-nowrap"
+              className="flex items-center gap-1 h-8 px-3 rounded bg-[var(--knom-accent)] text-white text-xs font-medium hover:opacity-90 whitespace-nowrap"
             >
               <Plus className="w-3.5 h-3.5" />
               Save
@@ -148,20 +148,20 @@ export function PresetDrawer({
             <button
               type="button"
               onClick={handleExportCurrent}
-              title="Export current patch as .monk.json"
-              className="flex items-center gap-1 h-8 px-2.5 rounded border border-[var(--monk-border-strong)] text-xs text-[var(--monk-text-muted)] hover:text-[var(--monk-text)]"
+              title="Export current patch as .knom.json"
+              className="flex items-center gap-1 h-8 px-2.5 rounded border border-[var(--knom-border-strong)] text-xs text-[var(--knom-text-muted)] hover:text-[var(--knom-text)]"
             >
               <Download className="w-3.5 h-3.5" />
             </button>
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              title="Import .monk.json preset"
-              className="flex items-center gap-1 h-8 px-2.5 rounded border border-[var(--monk-border-strong)] text-xs text-[var(--monk-text-muted)] hover:text-[var(--monk-text)]"
+              title="Import .knom.json preset"
+              className="flex items-center gap-1 h-8 px-2.5 rounded border border-[var(--knom-border-strong)] text-xs text-[var(--knom-text-muted)] hover:text-[var(--knom-text)]"
             >
               <Upload className="w-3.5 h-3.5" />
             </button>
-            <input ref={fileRef} type="file" accept=".json,.monk" className="hidden" onChange={handleImportFile} />
+            <input ref={fileRef} type="file" accept=".json,.knom" className="hidden" onChange={handleImportFile} />
           </div>
           {importError && <p className="text-xs text-red-400">{importError}</p>}
 
@@ -174,8 +174,8 @@ export function PresetDrawer({
                 onClick={() => setCategory(cat)}
                 className={`px-2.5 py-1 rounded text-[11px] font-medium whitespace-nowrap shrink-0 border transition-colors ${
                   category === cat
-                    ? 'border-[var(--monk-accent)] bg-[var(--monk-accent-soft)] text-[var(--monk-text)]'
-                    : 'border-transparent text-[var(--monk-text-muted)] hover:text-[var(--monk-text)]'
+                    ? 'border-[var(--knom-accent)] bg-[var(--knom-accent-soft)] text-[var(--knom-text)]'
+                    : 'border-transparent text-[var(--knom-text-muted)] hover:text-[var(--knom-text)]'
                 }`}
               >
                 {cat === 'ALL' ? `All (${allPresets.length})` : cat === 'FAV' ? `Saved (${favorites.length})` : cat === 'USER' ? `User (${userPresets.length})` : cat}
@@ -185,9 +185,9 @@ export function PresetDrawer({
         </div>
 
         {/* Results list */}
-        <div className="flex-1 overflow-y-auto divide-y divide-[var(--monk-border)]">
+        <div className="flex-1 overflow-y-auto divide-y divide-[var(--knom-border)]">
           {filtered.length === 0 ? (
-            <div className="p-8 text-center text-sm text-[var(--monk-text-muted)]">
+            <div className="p-8 text-center text-sm text-[var(--knom-text-muted)]">
               No matching presets found.
             </div>
           ) : (
@@ -199,7 +199,7 @@ export function PresetDrawer({
                 <div
                   key={p.id}
                   className={`flex items-center justify-between gap-3 px-5 py-3 transition-colors ${
-                    isActive ? 'bg-[var(--monk-accent-soft)]' : 'hover:bg-[var(--monk-panel-elevated)]'
+                    isActive ? 'bg-[var(--knom-accent-soft)]' : 'hover:bg-[var(--knom-panel-elevated)]'
                   }`}
                 >
                   <button
@@ -208,14 +208,14 @@ export function PresetDrawer({
                     className="flex-1 text-left min-w-0"
                   >
                     <div className="flex items-baseline gap-2">
-                      <span className="font-mono-num text-[11px] text-[var(--monk-text-dim)]">
+                      <span className="font-mono-num text-[11px] text-[var(--knom-text-dim)]">
                         {p.isAi ? 'AI' : p.isUser ? 'USR' : String(p.index).padStart(3, '0')}
                       </span>
-                      <span className="font-medium text-sm text-[var(--monk-text)] truncate">
+                      <span className="font-medium text-sm text-[var(--knom-text)] truncate">
                         {p.name}
                       </span>
                     </div>
-                    <div className="text-[11px] text-[var(--monk-text-muted)] truncate mt-0.5">
+                    <div className="text-[11px] text-[var(--knom-text-muted)] truncate mt-0.5">
                       {p.category} · {scaleName} · {p.voice1.engine} · {p.bpm} BPM
                     </div>
                   </button>
@@ -225,7 +225,7 @@ export function PresetDrawer({
                     onClick={() => onToggleFavorite(p.id)}
                     aria-label={isFav ? `Remove ${p.name} from favorites` : `Favorite ${p.name}`}
                     className={`p-1.5 rounded transition-colors ${
-                      isFav ? 'text-[var(--monk-accent)]' : 'text-[var(--monk-text-dim)] hover:text-[var(--monk-text)]'
+                      isFav ? 'text-[var(--knom-accent)]' : 'text-[var(--knom-text-dim)] hover:text-[var(--knom-text)]'
                     }`}
                   >
                     <Heart className="w-3.5 h-3.5" fill={isFav ? 'currentColor' : 'none'} />

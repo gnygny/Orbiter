@@ -9,7 +9,7 @@ export interface MidiCallbacks {
   onDevicesChange: (devices: MidiDeviceInfo[]) => void;
 }
 
-export class MonkMidiController {
+export class KnomMidiController {
   private access: MIDIAccess | null = null;
   private selectedInputId: string | 'all' = 'all';
   private callbacks: MidiCallbacks;

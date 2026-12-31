@@ -29,8 +29,8 @@ import { OrbiterMatrix } from './components/OrbiterMatrix';
 import { PresetDrawer } from './components/PresetDrawer';
 import { TutorialOverlay } from './components/TutorialOverlay';
 import { Visualizer3D } from './components/Visualizer3D';
-import { MonkAudioEngine } from './synth/audioEngine';
-import { MonkMidiController } from './synth/midi';
+import { KnomAudioEngine } from './synth/audioEngine';
+import { KnomMidiController } from './synth/midi';
 import {
   clonePatch,
   FACTORY_PRESETS,
@@ -52,38 +52,38 @@ import {
   type FxSlot,
   type LfoBinding,
   type MidiDeviceInfo,
-  type MonkPatch,
+  type KnomPatch,
   type StemId,
   type VisualizerConfig,
 } from './synth/types';
 import { safeFilename, triggerDownload } from './synth/wavEncoder';
 
-const STORAGE_USER_PRESETS = 'monk_user_presets_v1';
-const STORAGE_FAVORITES = 'monk_favorites_v1';
-const STORAGE_THEME = 'monk_theme_v1';
+const STORAGE_USER_PRESETS = 'knom_user_presets_v1';
+const STORAGE_FAVORITES = 'knom_favorites_v1';
+const STORAGE_THEME = 'knom_theme_v1';
 
 const KEY_TO_SEMITONE: Record<string, number> = {
   a: 0, w: 1, s: 2, e: 3, d: 4, f: 5, t: 6, g: 7, y: 8, h: 9, u: 10, j: 11, k: 12, o: 13, l: 14, p: 15, ';': 16,
 };
 
-function MonkLogoMark() {
+function KnomLogoMark() {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
       <path
         d="M12 2L14.2 8.2L20.5 6L16.2 11.2L22 14L15.6 14.8L17 21L12 16.5L7 21L8.4 14.8L2 14L7.8 11.2L3.5 6L9.8 8.2L12 2Z"
-        fill="var(--monk-accent)"
+        fill="var(--knom-accent)"
       />
-      <circle cx="12" cy="12" r="2.2" fill="var(--monk-panel)" />
+      <circle cx="12" cy="12" r="2.2" fill="var(--knom-panel)" />
     </svg>
   );
 }
 
 export default function App() {
-  const engineRef = useRef<MonkAudioEngine | null>(null);
+  const engineRef = useRef<KnomAudioEngine | null>(null);
   if (!engineRef.current) {
-    engineRef.current = new MonkAudioEngine();
+    engineRef.current = new KnomAudioEngine();
   }
-  const midiRef = useRef<MonkMidiController | null>(null);
+  const midiRef = useRef<KnomMidiController | null>(null);
 
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     try {
@@ -94,11 +94,11 @@ export default function App() {
     }
   });
 
-  const [patch, setPatch] = useState<MonkPatch>(() => clonePatch(INITIAL_PRESET));
-  const [userPresets, setUserPresets] = useState<MonkPatch[]>(() => {
+  const [patch, setPatch] = useState<KnomPatch>(() => clonePatch(INITIAL_PRESET));
+  const [userPresets, setUserPresets] = useState<KnomPatch[]>(() => {
     try {
       const raw = localStorage.getItem(STORAGE_USER_PRESETS);
-      return raw ? (JSON.parse(raw) as MonkPatch[]) : [];
+      return raw ? (JSON.parse(raw) as KnomPatch[]) : [];
     } catch {
       return [];
     }
@@ -293,7 +293,7 @@ export default function App() {
 
   const handleConnectMidi = async () => {
     if (!midiRef.current) {
-      midiRef.current = new MonkMidiController({
+      midiRef.current = new KnomMidiController({
         onNoteOn: (midiNote, vel) => {
           const p = patchRef.current;
           const rootMidi = (p.keyboard.octave + 1) * 12 + p.keyboard.rootNote;
@@ -378,19 +378,19 @@ export default function App() {
 
   return (
     <div
-      data-testid="monk-studio-root"
+      data-testid="knom-studio-root"
       className="min-h-screen w-full chassis-texture flex flex-col items-center justify-center p-1.5 sm:p-3 lg:p-3"
     >
       {/* Unified Tactile Hardware Console Chassis */}
-      <div className="w-full max-w-[1440px] rounded-xl border border-[var(--monk-border-strong)] bg-[var(--monk-bg)] shadow-2xl overflow-hidden flex flex-col">
+      <div className="w-full max-w-[1440px] rounded-xl border border-[var(--knom-border-strong)] bg-[var(--knom-bg)] shadow-2xl overflow-hidden flex flex-col">
         {/* TOP CONSOLE HEADER BAR */}
-        <header className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 lg:gap-1.5 px-2.5 sm:px-3.5 py-2 border-b border-[var(--monk-border)] bg-[var(--monk-panel)]">
+        <header className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 lg:gap-1.5 px-2.5 sm:px-3.5 py-2 border-b border-[var(--knom-border)] bg-[var(--knom-panel)]">
           {/* Left: Logo + Preset Nav + Dice */}
           <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 max-w-full">
-            <div className="flex items-center gap-1.5 pr-1.5 sm:pr-2 border-r border-[var(--monk-border)] shrink-0">
-              <MonkLogoMark />
-              <span className="font-display text-[15px] sm:text-[16px] font-semibold tracking-[0.06em] uppercase text-[var(--monk-text)] whitespace-nowrap">
-                Monk
+            <div className="flex items-center gap-1.5 pr-1.5 sm:pr-2 border-r border-[var(--knom-border)] shrink-0">
+              <KnomLogoMark />
+              <span className="font-display text-[15px] sm:text-[16px] font-semibold tracking-[0.06em] uppercase text-[var(--knom-text)] whitespace-nowrap">
+                Knom
               </span>
             </div>
 
@@ -399,7 +399,7 @@ export default function App() {
                 type="button"
                 aria-label="Previous preset"
                 onClick={() => cyclePreset(-1)}
-                className="w-6 h-7 sm:w-7 rounded border border-[var(--monk-border)] flex items-center justify-center text-[var(--monk-text-muted)] hover:text-[var(--monk-text)] shrink-0"
+                className="w-6 h-7 sm:w-7 rounded border border-[var(--knom-border)] flex items-center justify-center text-[var(--knom-text-muted)] hover:text-[var(--knom-text)] shrink-0"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
               </button>
@@ -407,12 +407,12 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setPresetDrawerOpen(true)}
-                className="h-7 px-2 rounded border border-[var(--monk-border-strong)] bg-[var(--monk-well)] text-left flex items-center gap-1.5 max-w-[116px] sm:max-w-[175px] xl:max-w-[180px] min-w-0 hover:border-[var(--monk-accent)] transition-colors"
+                className="h-7 px-2 rounded border border-[var(--knom-border-strong)] bg-[var(--knom-well)] text-left flex items-center gap-1.5 max-w-[116px] sm:max-w-[175px] xl:max-w-[180px] min-w-0 hover:border-[var(--knom-accent)] transition-colors"
               >
-                <span className="font-mono-num text-[10px] text-[var(--monk-accent)] shrink-0">
+                <span className="font-mono-num text-[10px] text-[var(--knom-accent)] shrink-0">
                   {patch.isAi ? 'AI' : patch.isUser ? 'USR' : String(patch.index).padStart(2, '0')}
                 </span>
-                <span className="text-[11.5px] font-medium text-[var(--monk-text)] truncate">
+                <span className="text-[11.5px] font-medium text-[var(--knom-text)] truncate">
                   {patch.name}
                 </span>
               </button>
@@ -421,7 +421,7 @@ export default function App() {
                 type="button"
                 aria-label="Next preset"
                 onClick={() => cyclePreset(1)}
-                className="w-6 h-7 sm:w-7 rounded border border-[var(--monk-border)] flex items-center justify-center text-[var(--monk-text-muted)] hover:text-[var(--monk-text)] shrink-0"
+                className="w-6 h-7 sm:w-7 rounded border border-[var(--knom-border)] flex items-center justify-center text-[var(--knom-text-muted)] hover:text-[var(--knom-text)] shrink-0"
               >
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>
@@ -430,8 +430,8 @@ export default function App() {
                 type="button"
                 aria-label={isFavorite ? 'Remove favorite' : 'Favorite preset'}
                 onClick={() => toggleFav(patch.id)}
-                className={`w-6 h-7 sm:w-7 rounded border border-[var(--monk-border)] flex items-center justify-center transition-colors shrink-0 ${
-                  isFavorite ? 'text-[var(--monk-accent)] border-[var(--monk-accent)]/50' : 'text-[var(--monk-text-dim)] hover:text-[var(--monk-text)]'
+                className={`w-6 h-7 sm:w-7 rounded border border-[var(--knom-border)] flex items-center justify-center transition-colors shrink-0 ${
+                  isFavorite ? 'text-[var(--knom-accent)] border-[var(--knom-accent)]/50' : 'text-[var(--knom-text-dim)] hover:text-[var(--knom-text)]'
                 }`}
               >
                 <Heart className="w-3.5 h-3.5" fill={isFavorite ? 'currentColor' : 'none'} />
@@ -448,7 +448,7 @@ export default function App() {
                     e.preventDefault();
                     setDiceMenuOpen((v) => !v);
                   }}
-                  className="h-7 px-1.5 sm:px-2 rounded border border-[var(--monk-border-strong)] bg-[var(--monk-panel-elevated)] text-[var(--monk-text)] hover:border-[var(--monk-accent)] hover:text-[var(--monk-accent)] transition-colors flex items-center gap-1"
+                  className="h-7 px-1.5 sm:px-2 rounded border border-[var(--knom-border-strong)] bg-[var(--knom-panel-elevated)] text-[var(--knom-text)] hover:border-[var(--knom-accent)] hover:text-[var(--knom-accent)] transition-colors flex items-center gap-1"
                 >
                   <Dices className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline text-[10px] font-semibold uppercase tracking-[0.04em]">
@@ -456,13 +456,13 @@ export default function App() {
                   </span>
                 </button>
                 {diceMenuOpen && (
-                  <div className="absolute right-0 sm:left-0 sm:right-auto top-full mt-1.5 z-40 w-44 p-2.5 rounded-lg border border-[var(--monk-border-strong)] bg-[var(--monk-panel-elevated)] shadow-xl text-xs space-y-1.5">
-                    <div className="flex items-center justify-between pb-1 border-b border-[var(--monk-border)] font-medium">
+                  <div className="absolute right-0 sm:left-0 sm:right-auto top-full mt-1.5 z-40 w-44 p-2.5 rounded-lg border border-[var(--knom-border-strong)] bg-[var(--knom-panel-elevated)] shadow-xl text-xs space-y-1.5">
+                    <div className="flex items-center justify-between pb-1 border-b border-[var(--knom-border)] font-medium">
                       <span>Lock Sections</span>
                       <button type="button" onClick={() => setDiceMenuOpen(false)}>×</button>
                     </div>
                     {(['scale', 'clusters', 'voice1', 'atmosphere', 'fx'] as Array<keyof RandomizeLocks>).map((k) => (
-                      <label key={k} className="flex items-center justify-between capitalize cursor-pointer text-[var(--monk-text-muted)]">
+                      <label key={k} className="flex items-center justify-between capitalize cursor-pointer text-[var(--knom-text-muted)]">
                         <span>{k}</span>
                         <input
                           type="checkbox"
@@ -485,8 +485,8 @@ export default function App() {
               aria-pressed={patch.harmonize}
               className={`h-7 px-2 rounded text-[10px] font-semibold tracking-[0.05em] uppercase border transition-colors whitespace-nowrap ${
                 patch.harmonize
-                  ? 'border-[var(--monk-accent)] bg-[var(--monk-accent-soft)] text-[var(--monk-text)]'
-                  : 'border-[var(--monk-border)] text-[var(--monk-text-muted)]'
+                  ? 'border-[var(--knom-accent)] bg-[var(--knom-accent-soft)] text-[var(--knom-text)]'
+                  : 'border-[var(--knom-border)] text-[var(--knom-text-muted)]'
               }`}
             >
               Harmonize
@@ -499,8 +499,8 @@ export default function App() {
               aria-pressed={patch.arp.enabled}
               className={`h-7 px-2 rounded text-[10px] font-semibold tracking-[0.05em] uppercase border transition-colors whitespace-nowrap ${
                 patch.arp.enabled
-                  ? 'border-[var(--monk-text-strong)] bg-[var(--monk-text)] text-[var(--monk-bg)]'
-                  : 'border-[var(--monk-border)] text-[var(--monk-text-muted)]'
+                  ? 'border-[var(--knom-text-strong)] bg-[var(--knom-text)] text-[var(--knom-bg)]'
+                  : 'border-[var(--knom-border)] text-[var(--knom-text-muted)]'
               }`}
             >
               Auto
@@ -514,8 +514,8 @@ export default function App() {
               aria-pressed={patch.perform}
               className={`h-7 px-2 rounded text-[10px] font-semibold tracking-[0.05em] uppercase border transition-colors whitespace-nowrap ${
                 patch.perform
-                  ? 'border-[var(--monk-accent)] bg-[var(--monk-accent)] text-white'
-                  : 'border-[var(--monk-border)] text-[var(--monk-text-muted)]'
+                  ? 'border-[var(--knom-accent)] bg-[var(--knom-accent)] text-white'
+                  : 'border-[var(--knom-border)] text-[var(--knom-text-muted)]'
               }`}
             >
               Perform
@@ -525,7 +525,7 @@ export default function App() {
               aria-label="Active microtonal scale"
               value={patch.scaleId}
               onChange={(e) => setPatch((p) => ({ ...p, scaleId: e.target.value }))}
-              className="h-7 px-1.5 rounded bg-[var(--monk-well)] border border-[var(--monk-border)] text-[10px] font-semibold uppercase tracking-[0.03em] text-[var(--monk-text)] max-w-[122px] xl:max-w-[140px]"
+              className="h-7 px-1.5 rounded bg-[var(--knom-well)] border border-[var(--knom-border)] text-[10px] font-semibold uppercase tracking-[0.03em] text-[var(--knom-text)] max-w-[122px] xl:max-w-[140px]"
             >
               {SCALES.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -540,7 +540,7 @@ export default function App() {
               onChange={(e) =>
                 setPatch((p) => ({ ...p, keyboard: { ...p.keyboard, rootNote: Number(e.target.value) } }))
               }
-              className="h-7 px-1 rounded bg-[var(--monk-well)] border border-[var(--monk-border)] font-mono-num text-[10px] text-[var(--monk-text)]"
+              className="h-7 px-1 rounded bg-[var(--knom-well)] border border-[var(--knom-border)] font-mono-num text-[10px] text-[var(--knom-text)]"
             >
               {NOTE_NAMES.map((n, i) => (
                 <option key={n} value={i}>
@@ -550,7 +550,7 @@ export default function App() {
               ))}
             </select>
 
-            <div className="flex items-center h-7 px-1.5 rounded bg-[var(--monk-well)] border border-[var(--monk-border)] gap-0.5">
+            <div className="flex items-center h-7 px-1.5 rounded bg-[var(--knom-well)] border border-[var(--knom-border)] gap-0.5">
               <input
                 type="number"
                 aria-label="Tempo BPM"
@@ -560,18 +560,18 @@ export default function App() {
                 onChange={(e) =>
                   setPatch((p) => ({ ...p, bpm: Math.max(40, Math.min(180, Number(e.target.value) || 82)) }))
                 }
-                className="w-8 bg-transparent font-mono-num text-[10.5px] text-[var(--monk-text)] focus:outline-none text-right"
+                className="w-8 bg-transparent font-mono-num text-[10.5px] text-[var(--knom-text)] focus:outline-none text-right"
               />
-              <span className="text-[9px] text-[var(--monk-text-dim)] uppercase">BPM</span>
+              <span className="text-[9px] text-[var(--knom-text-dim)] uppercase">BPM</span>
             </div>
           </div>
 
           {/* Right: Audio Power, Meters, Master, Tools, Theme */}
           <div className="flex items-center gap-1.5 shrink-0">
             {/* Stereo L/R meter + polyphony */}
-            <div className="hidden xl:flex flex-col gap-0.5 px-1.5 py-1 rounded bg-[var(--monk-well)] border border-[var(--monk-border)]">
+            <div className="hidden xl:flex flex-col gap-0.5 px-1.5 py-1 rounded bg-[var(--knom-well)] border border-[var(--knom-border)]">
               <div className="flex items-center gap-1">
-                <span className="text-[8px] font-mono-num text-[var(--monk-text-dim)]">L</span>
+                <span className="text-[8px] font-mono-num text-[var(--knom-text-dim)]">L</span>
                 <div className="flex gap-[2px]">
                   {Array.from({ length: meterSegments }).map((_, i) => (
                     <span
@@ -582,15 +582,15 @@ export default function App() {
                           meterL * meterSegments > i
                             ? i > 9
                               ? '#ef4444'
-                              : 'var(--monk-accent)'
-                            : 'var(--monk-led-off)',
+                              : 'var(--knom-accent)'
+                            : 'var(--knom-led-off)',
                       }}
                     />
                   ))}
                 </div>
               </div>
               <div className="flex items-center gap-1">
-                <span className="text-[8px] font-mono-num text-[var(--monk-text-dim)]">R</span>
+                <span className="text-[8px] font-mono-num text-[var(--knom-text-dim)]">R</span>
                 <div className="flex gap-[2px]">
                   {Array.from({ length: meterSegments }).map((_, i) => (
                     <span
@@ -601,8 +601,8 @@ export default function App() {
                           meterR * meterSegments > i
                             ? i > 9
                               ? '#ef4444'
-                              : 'var(--monk-accent)'
-                            : 'var(--monk-led-off)',
+                              : 'var(--knom-accent)'
+                            : 'var(--knom-led-off)',
                       }}
                     />
                   ))}
@@ -610,7 +610,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="hidden 2xl:flex flex-col items-end pr-0.5 text-[9px] font-mono-num leading-tight text-[var(--monk-text-muted)]">
+            <div className="hidden 2xl:flex flex-col items-end pr-0.5 text-[9px] font-mono-num leading-tight text-[var(--knom-text-muted)]">
               <span>{activeVoices} VOX</span>
               <span>{patch.master > 0 ? `${Math.round(patch.master * 100)}%` : 'MUTE'}</span>
             </div>
@@ -621,8 +621,8 @@ export default function App() {
               data-testid="audio-power-button"
               className={`h-7 px-2.5 rounded-md text-[11px] font-semibold flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${
                 audioRunning
-                  ? 'bg-[var(--monk-accent)] text-white'
-                  : 'bg-[var(--monk-text)] text-[var(--monk-bg)] hover:opacity-90'
+                  ? 'bg-[var(--knom-accent)] text-white'
+                  : 'bg-[var(--knom-text)] text-[var(--knom-bg)] hover:opacity-90'
               }`}
             >
               {audioRunning ? <Square className="w-3 h-3 fill-current" /> : <Play className="w-3 h-3 fill-current" />}
@@ -634,7 +634,7 @@ export default function App() {
               aria-label="Open AI Sound Designer"
               title="AI Sound Designer"
               onClick={() => setModalState({ open: true, tab: 'ai' })}
-              className="w-7 h-7 rounded border border-[var(--monk-border-strong)] flex items-center justify-center text-[var(--monk-text-muted)] hover:text-[var(--monk-accent)] hover:border-[var(--monk-accent)] transition-colors shrink-0"
+              className="w-7 h-7 rounded border border-[var(--knom-border-strong)] flex items-center justify-center text-[var(--knom-text-muted)] hover:text-[var(--knom-accent)] hover:border-[var(--knom-accent)] transition-colors shrink-0"
             >
               <Sparkles className="w-3.5 h-3.5" />
             </button>
@@ -644,7 +644,7 @@ export default function App() {
               aria-label="Open 3D Spatial Visualizer"
               title="3D Spatial FM Stage"
               onClick={() => setShow3D(true)}
-              className="w-7 h-7 rounded border border-[var(--monk-border-strong)] flex items-center justify-center text-[var(--monk-text-muted)] hover:text-[var(--monk-accent)] hover:border-[var(--monk-accent)] transition-colors shrink-0"
+              className="w-7 h-7 rounded border border-[var(--knom-border-strong)] flex items-center justify-center text-[var(--knom-text-muted)] hover:text-[var(--knom-accent)] hover:border-[var(--knom-accent)] transition-colors shrink-0"
             >
               <Box className="w-3.5 h-3.5" />
             </button>
@@ -657,7 +657,7 @@ export default function App() {
               className={`w-7 h-7 rounded border flex items-center justify-center transition-colors shrink-0 ${
                 recording
                   ? 'border-red-500 text-red-400'
-                  : 'border-[var(--monk-border-strong)] text-[var(--monk-text-muted)] hover:text-[var(--monk-text)]'
+                  : 'border-[var(--knom-border-strong)] text-[var(--knom-text-muted)] hover:text-[var(--knom-text)]'
               }`}
             >
               <Download className="w-3.5 h-3.5" />
@@ -668,7 +668,7 @@ export default function App() {
               aria-label="Open beginner tutorial"
               title="Interactive Tutorial"
               onClick={() => setShowTutorial(true)}
-              className="w-7 h-7 rounded border border-[var(--monk-border-strong)] flex items-center justify-center text-[var(--monk-text-muted)] hover:text-[var(--monk-text)] transition-colors shrink-0"
+              className="w-7 h-7 rounded border border-[var(--knom-border-strong)] flex items-center justify-center text-[var(--knom-text-muted)] hover:text-[var(--knom-text)] transition-colors shrink-0"
             >
               <HelpCircle className="w-3.5 h-3.5" />
             </button>
@@ -677,7 +677,7 @@ export default function App() {
               type="button"
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-              className="w-7 h-7 rounded border border-[var(--monk-border-strong)] flex items-center justify-center text-[var(--monk-text-muted)] hover:text-[var(--monk-text)] transition-colors shrink-0"
+              className="w-7 h-7 rounded border border-[var(--knom-border-strong)] flex items-center justify-center text-[var(--knom-text-muted)] hover:text-[var(--knom-text)] transition-colors shrink-0"
             >
               {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
             </button>
@@ -685,7 +685,7 @@ export default function App() {
         </header>
 
         {/* Mobile compact quick controls + section switcher */}
-        <div className="flex lg:hidden flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-3 py-2 border-b border-[var(--monk-border)] bg-[var(--monk-panel)]/70">
+        <div className="flex lg:hidden flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-3 py-2 border-b border-[var(--knom-border)] bg-[var(--knom-panel)]/70">
           <div className="grid grid-cols-3 sm:flex items-center gap-1.5 w-full sm:w-auto">
             {([
               ['clusters', 'Clusters'],
@@ -698,8 +698,8 @@ export default function App() {
                 onClick={() => setMobileSection(key)}
                 className={`px-2 py-1.5 rounded text-[11px] font-medium whitespace-nowrap text-center transition-colors ${
                   mobileSection === key
-                    ? 'bg-[var(--monk-accent)] text-white'
-                    : 'bg-[var(--monk-well)] text-[var(--monk-text-muted)] border border-[var(--monk-border)]'
+                    ? 'bg-[var(--knom-accent)] text-white'
+                    : 'bg-[var(--knom-well)] text-[var(--knom-text-muted)] border border-[var(--knom-border)]'
                 }`}
               >
                 {label}
@@ -707,14 +707,14 @@ export default function App() {
             ))}
           </div>
           <div className="flex items-center gap-2 sm:w-auto">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--monk-text-dim)] sm:hidden shrink-0">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--knom-text-dim)] sm:hidden shrink-0">
               Scale
             </span>
             <select
               aria-label="Scale selector"
               value={patch.scaleId}
               onChange={(e) => setPatch((p) => ({ ...p, scaleId: e.target.value }))}
-              className="flex-1 sm:flex-initial h-7 px-2 rounded bg-[var(--monk-well)] border border-[var(--monk-border)] text-[10.5px] font-medium text-[var(--monk-text)] sm:max-w-[160px]"
+              className="flex-1 sm:flex-initial h-7 px-2 rounded bg-[var(--knom-well)] border border-[var(--knom-border)] text-[10.5px] font-medium text-[var(--knom-text)] sm:max-w-[160px]"
             >
               {SCALES.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -726,7 +726,7 @@ export default function App() {
         </div>
 
         {/* ROW 1: Cluster I · Cluster II · Orbiter 16x16 · Filters · Atmosphere */}
-        <section className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 divide-y md:divide-y-0 md:divide-x divide-[var(--monk-border)] border-b border-[var(--monk-border)]">
+        <section className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 divide-y md:divide-y-0 md:divide-x divide-[var(--knom-border)] border-b border-[var(--knom-border)]">
           {/* Cluster I */}
           <div className={`p-2.5 xl:p-3 ${mobileSection !== 'clusters' ? 'hidden md:block' : ''}`}>
             <ClusterModule
@@ -764,7 +764,7 @@ export default function App() {
           {/* Dual Stereo Filters */}
           <div className={`p-2.5 xl:p-3 flex flex-col justify-between gap-2 ${mobileSection !== 'orbiter' ? 'hidden md:block' : ''}`}>
             <div className="flex items-center justify-between">
-              <span className="text-[10.5px] font-semibold tracking-[0.08em] uppercase text-[var(--monk-text)]">
+              <span className="text-[10.5px] font-semibold tracking-[0.08em] uppercase text-[var(--knom-text)]">
                 Filters
               </span>
               <button
@@ -774,8 +774,8 @@ export default function App() {
                 }
                 className={`px-2 py-0.5 rounded text-[9.5px] font-semibold uppercase border transition-colors ${
                   !patch.filters.linked
-                    ? 'border-[var(--monk-accent)] text-[var(--monk-accent)]'
-                    : 'border-[var(--monk-border-strong)] text-[var(--monk-text-muted)]'
+                    ? 'border-[var(--knom-accent)] text-[var(--knom-accent)]'
+                    : 'border-[var(--knom-border-strong)] text-[var(--knom-text-muted)]'
                 }`}
               >
                 {patch.filters.linked ? 'Linked' : 'Split'}
@@ -784,7 +784,7 @@ export default function App() {
 
             <div className="space-y-3 flex-1 flex flex-col justify-center">
               <div className="space-y-1.5">
-                <div className="text-[9px] font-semibold uppercase tracking-[0.06em] text-[var(--monk-text-dim)]">
+                <div className="text-[9px] font-semibold uppercase tracking-[0.06em] text-[var(--knom-text-dim)]">
                   Filter L
                 </div>
                 <div className="flex items-center gap-2">
@@ -794,7 +794,7 @@ export default function App() {
                     onChange={(e) =>
                       setPatch((p) => ({ ...p, filters: { ...p.filters, modelL: e.target.value as FilterModel } }))
                     }
-                    className="flex-1 h-7 px-2 rounded bg-[var(--monk-well)] border border-[var(--monk-border)] text-[10.5px] font-medium text-[var(--monk-text)] min-w-0"
+                    className="flex-1 h-7 px-2 rounded bg-[var(--knom-well)] border border-[var(--knom-border)] text-[10.5px] font-medium text-[var(--knom-text)] min-w-0"
                   >
                     {FILTER_MODELS.map((m) => (
                       <option key={m} value={m}>
@@ -832,10 +832,10 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="h-px bg-[var(--monk-border)]" />
+              <div className="h-px bg-[var(--knom-border)]" />
 
               <div className="space-y-1.5">
-                <div className="text-[9px] font-semibold uppercase tracking-[0.06em] text-[var(--monk-text-dim)]">
+                <div className="text-[9px] font-semibold uppercase tracking-[0.06em] text-[var(--knom-text-dim)]">
                   Filter R
                 </div>
                 <select
@@ -844,7 +844,7 @@ export default function App() {
                   onChange={(e) =>
                     setPatch((p) => ({ ...p, filters: { ...p.filters, modelR: e.target.value as FilterModel } }))
                   }
-                  className="w-full h-7 px-2 rounded bg-[var(--monk-well)] border border-[var(--monk-border)] text-[10.5px] font-medium text-[var(--monk-text)]"
+                  className="w-full h-7 px-2 rounded bg-[var(--knom-well)] border border-[var(--knom-border)] text-[10.5px] font-medium text-[var(--knom-text)]"
                 >
                   {FILTER_MODELS.map((m) => (
                     <option key={m} value={m}>
@@ -879,7 +879,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-1 pt-1 place-items-center border-t border-[var(--monk-border)]">
+            <div className="grid grid-cols-3 gap-1 pt-1 place-items-center border-t border-[var(--knom-border)]">
               <button
                 type="button"
                 onClick={() =>
@@ -887,7 +887,7 @@ export default function App() {
                 }
                 aria-pressed={patch.filters.linked}
                 className={`flex flex-col items-center gap-1 text-[9.5px] font-medium uppercase ${
-                  patch.filters.linked ? 'text-[var(--monk-accent)]' : 'text-[var(--monk-text-dim)]'
+                  patch.filters.linked ? 'text-[var(--knom-accent)]' : 'text-[var(--knom-text-dim)]'
                 }`}
               >
                 <Link2 className="w-4 h-4" />
@@ -923,13 +923,13 @@ export default function App() {
                   }
                   className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
                     patch.atmosphere.enabled
-                      ? 'border-[var(--monk-accent)] text-[var(--monk-accent)] bg-[var(--monk-accent-soft)]'
-                      : 'border-[var(--monk-border-strong)] text-[var(--monk-text-dim)]'
+                      ? 'border-[var(--knom-accent)] text-[var(--knom-accent)] bg-[var(--knom-accent-soft)]'
+                      : 'border-[var(--knom-border-strong)] text-[var(--knom-text-dim)]'
                   }`}
                 >
                   <Power className="w-2.5 h-2.5" />
                 </button>
-                <span className="text-[10.5px] font-semibold tracking-[0.08em] uppercase text-[var(--monk-text)] truncate">
+                <span className="text-[10.5px] font-semibold tracking-[0.08em] uppercase text-[var(--knom-text)] truncate">
                   Atmosphere
                 </span>
               </div>
@@ -940,8 +940,8 @@ export default function App() {
                 }
                 className={`px-2 py-0.5 rounded text-[9.5px] font-semibold uppercase border transition-colors ${
                   patch.atmosphere.sync
-                    ? 'border-[var(--monk-text-strong)] bg-[var(--monk-text)] text-[var(--monk-bg)]'
-                    : 'border-[var(--monk-border)] text-[var(--monk-text-muted)]'
+                    ? 'border-[var(--knom-text-strong)] bg-[var(--knom-text)] text-[var(--knom-bg)]'
+                    : 'border-[var(--knom-border)] text-[var(--knom-text-muted)]'
                 }`}
               >
                 Sync
@@ -957,7 +957,7 @@ export default function App() {
                   atmosphere: { ...p.atmosphere, texture: e.target.value as typeof p.atmosphere.texture },
                 }))
               }
-              className="w-full h-7 px-2 rounded bg-[var(--monk-well)] border border-[var(--monk-border)] text-[11px] font-medium uppercase tracking-[0.04em] text-[var(--monk-text)]"
+              className="w-full h-7 px-2 rounded bg-[var(--knom-well)] border border-[var(--knom-border)] text-[11px] font-medium uppercase tracking-[0.04em] text-[var(--knom-text)]"
             >
               {ATMOSPHERE_TEXTURES.map((t) => (
                 <option key={t} value={t}>
@@ -1006,7 +1006,7 @@ export default function App() {
               />
             </div>
 
-            <div className="pt-2 border-t border-[var(--monk-border)] flex items-center justify-around">
+            <div className="pt-2 border-t border-[var(--knom-border)] flex items-center justify-around">
               <Knob
                 label="Drift"
                 size="sm"
@@ -1027,7 +1027,7 @@ export default function App() {
         </section>
 
         {/* ROW 2: Cluster III · Voice 1 · Arpeggiator · Studio FX (4 Columns) */}
-        <section className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[var(--monk-border)] border-b border-[var(--monk-border)]">
+        <section className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[var(--knom-border)] border-b border-[var(--knom-border)]">
           {/* Cluster III */}
           <div className={`p-2.5 xl:p-3 ${mobileSection !== 'clusters' ? 'hidden md:block' : ''}`}>
             <ClusterModule
@@ -1053,17 +1053,17 @@ export default function App() {
                   }
                   className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
                     patch.voice1.enabled
-                      ? 'border-[var(--monk-accent)] text-[var(--monk-accent)] bg-[var(--monk-accent-soft)]'
-                      : 'border-[var(--monk-border-strong)] text-[var(--monk-text-dim)]'
+                      ? 'border-[var(--knom-accent)] text-[var(--knom-accent)] bg-[var(--knom-accent-soft)]'
+                      : 'border-[var(--knom-border-strong)] text-[var(--knom-text-dim)]'
                   }`}
                 >
                   <Power className="w-2.5 h-2.5" />
                 </button>
-                <span className="text-[10.5px] font-semibold tracking-[0.08em] uppercase text-[var(--monk-text)]">
+                <span className="text-[10.5px] font-semibold tracking-[0.08em] uppercase text-[var(--knom-text)]">
                   Voice 1
                 </span>
               </div>
-              <span className="text-[9.5px] font-mono-num text-[var(--monk-text-dim)]">FM 16P</span>
+              <span className="text-[9.5px] font-mono-num text-[var(--knom-text-dim)]">FM 16P</span>
             </div>
 
             <div className="flex items-center gap-1.5">
@@ -1076,7 +1076,7 @@ export default function App() {
                     voice1: { ...p.voice1, engine: e.target.value as typeof p.voice1.engine },
                   }))
                 }
-                className="flex-1 h-7 px-2 rounded bg-[var(--monk-well)] border border-[var(--monk-border)] text-[11px] font-medium uppercase tracking-[0.04em] text-[var(--monk-text)]"
+                className="flex-1 h-7 px-2 rounded bg-[var(--knom-well)] border border-[var(--knom-border)] text-[11px] font-medium uppercase tracking-[0.04em] text-[var(--knom-text)]"
               >
                 {VOICE1_ENGINES.map((eng) => (
                   <option key={eng} value={eng}>
@@ -1090,7 +1090,7 @@ export default function App() {
                 onChange={(e) =>
                   setPatch((p) => ({ ...p, voice1: { ...p.voice1, octave: Number(e.target.value) as 16 | 8 | 4 } }))
                 }
-                className="w-14 h-7 px-1.5 rounded bg-[var(--monk-well)] border border-[var(--monk-border)] font-mono-num text-[10.5px] text-[var(--monk-text)]"
+                className="w-14 h-7 px-1.5 rounded bg-[var(--knom-well)] border border-[var(--knom-border)] font-mono-num text-[10.5px] text-[var(--knom-text)]"
               >
                 <option value={16}>16&apos;</option>
                 <option value={8}>8&apos;</option>
@@ -1175,13 +1175,13 @@ export default function App() {
                   }
                   className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
                     patch.arp.enabled
-                      ? 'border-[var(--monk-accent)] text-[var(--monk-accent)] bg-[var(--monk-accent-soft)]'
-                      : 'border-[var(--monk-border-strong)] text-[var(--monk-text-dim)]'
+                      ? 'border-[var(--knom-accent)] text-[var(--knom-accent)] bg-[var(--knom-accent-soft)]'
+                      : 'border-[var(--knom-border-strong)] text-[var(--knom-text-dim)]'
                   }`}
                 >
                   <Power className="w-2.5 h-2.5" />
                 </button>
-                <span className="text-[10.5px] font-semibold tracking-[0.08em] uppercase text-[var(--monk-text)]">
+                <span className="text-[10.5px] font-semibold tracking-[0.08em] uppercase text-[var(--knom-text)]">
                   Arpeggiator
                 </span>
               </div>
@@ -1190,8 +1190,8 @@ export default function App() {
                 onClick={() => setPatch((p) => ({ ...p, arp: { ...p.arp, sync: !p.arp.sync } }))}
                 className={`px-2 py-0.5 rounded text-[9.5px] font-semibold uppercase border ${
                   patch.arp.sync
-                    ? 'border-[var(--monk-accent)] text-[var(--monk-accent)]'
-                    : 'border-[var(--monk-border)] text-[var(--monk-text-muted)]'
+                    ? 'border-[var(--knom-accent)] text-[var(--knom-accent)]'
+                    : 'border-[var(--knom-border)] text-[var(--knom-text-muted)]'
                 }`}
               >
                 Sync
@@ -1205,7 +1205,7 @@ export default function App() {
                 onChange={(e) =>
                   setPatch((p) => ({ ...p, arp: { ...p.arp, pattern: e.target.value as ArpPattern } }))
                 }
-                className="h-6 px-1 rounded bg-[var(--monk-well)] border border-[var(--monk-border)] text-[10px] font-medium uppercase text-[var(--monk-text)]"
+                className="h-6 px-1 rounded bg-[var(--knom-well)] border border-[var(--knom-border)] text-[10px] font-medium uppercase text-[var(--knom-text)]"
               >
                 {(['FWD', 'REV', 'P-P', 'RND', 'CHORD'] as ArpPattern[]).map((m) => (
                   <option key={m} value={m}>
@@ -1219,7 +1219,7 @@ export default function App() {
                 onChange={(e) =>
                   setPatch((p) => ({ ...p, arp: { ...p.arp, stages: Number(e.target.value) } }))
                 }
-                className="h-6 px-1 rounded bg-[var(--monk-well)] border border-[var(--monk-border)] text-[10px] font-medium text-[var(--monk-text)]"
+                className="h-6 px-1 rounded bg-[var(--knom-well)] border border-[var(--knom-border)] text-[10px] font-medium text-[var(--knom-text)]"
               >
                 {[4, 5, 6, 7, 8].map((n) => (
                   <option key={n} value={n}>
@@ -1233,7 +1233,7 @@ export default function App() {
                 onChange={(e) =>
                   setPatch((p) => ({ ...p, arp: { ...p.arp, octaveRange: Number(e.target.value) } }))
                 }
-                className="h-6 px-1 rounded bg-[var(--monk-well)] border border-[var(--monk-border)] text-[10px] font-medium text-[var(--monk-text)]"
+                className="h-6 px-1 rounded bg-[var(--knom-well)] border border-[var(--knom-border)] text-[10px] font-medium text-[var(--knom-text)]"
               >
                 <option value={-1}>-1 OCT</option>
                 <option value={0}>0 OCT</option>
@@ -1248,14 +1248,14 @@ export default function App() {
               onChange={(e) =>
                 setPatch((p) => ({ ...p, arp: { ...p.arp, target: e.target.value as ArpTarget } }))
               }
-              className="w-full h-6 px-2 rounded bg-[var(--monk-well)] border border-[var(--monk-border)] text-[10px] font-medium uppercase text-[var(--monk-text-muted)]"
+              className="w-full h-6 px-2 rounded bg-[var(--knom-well)] border border-[var(--knom-border)] text-[10px] font-medium uppercase text-[var(--knom-text-muted)]"
             >
               <option value="VOICE 1 ARP">Voice 1 Arp</option>
               <option value="CLUSTER HARM">Cluster Harm</option>
               <option value="BOTH">Both</option>
             </select>
 
-            <div className="grid grid-cols-8 gap-0.5 px-1 py-1.5 rounded border border-[var(--monk-border)] bg-[var(--monk-well)]/60">
+            <div className="grid grid-cols-8 gap-0.5 px-1 py-1.5 rounded border border-[var(--knom-border)] bg-[var(--knom-well)]/60">
               {patch.arp.steps.map((val, si) => (
                 <Fader
                   key={si}
@@ -1311,7 +1311,7 @@ export default function App() {
         </section>
 
         {/* ROW 3: Full-Width Fretless Microtonal Touchplate Keyboard */}
-        <section className="p-2.5 xl:p-3 bg-[var(--monk-panel)]/55">
+        <section className="p-2.5 xl:p-3 bg-[var(--knom-panel)]/55">
           <MicrotonalKeyboard
             keyboard={patch.keyboard}
             scaleId={patch.scaleId}
@@ -1352,7 +1352,7 @@ export default function App() {
         }}
         onToggleFavorite={toggleFav}
         onSaveUserPreset={(name) => {
-          const saved: MonkPatch = {
+          const saved: KnomPatch = {
             ...clonePatch(patch),
             id: `user-${Date.now()}`,
             name,

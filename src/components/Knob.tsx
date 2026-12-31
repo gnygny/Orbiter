@@ -100,7 +100,7 @@ export function Knob({
           e.preventDefault();
           setShowLfo((v) => !v);
         }}
-        className="group relative flex items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--monk-accent)] cursor-ns-resize"
+        className="group relative flex items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--knom-accent)] cursor-ns-resize"
         style={{ width: px, height: px }}
       >
         <svg width={px} height={px} viewBox={`0 0 ${px} ${px}`} className="overflow-visible">
@@ -110,7 +110,7 @@ export function Knob({
             cy={cy}
             r={r}
             fill="none"
-            stroke="var(--monk-border-strong)"
+            stroke="var(--knom-border-strong)"
             strokeWidth={2}
             strokeDasharray={`${arcLen} 999`}
             strokeLinecap="round"
@@ -122,7 +122,7 @@ export function Knob({
             cy={cy}
             r={r}
             fill="none"
-            stroke={accent || lfo?.enabled ? 'var(--monk-accent)' : 'var(--monk-text-muted)'}
+            stroke={accent || lfo?.enabled ? 'var(--knom-accent)' : 'var(--knom-text-muted)'}
             strokeWidth={2.2}
             strokeDasharray={`${arcLen} 999`}
             strokeDashoffset={dashOffset}
@@ -134,8 +134,8 @@ export function Knob({
             cx={cx}
             cy={cy}
             r={r - 4}
-            fill="var(--monk-knob-top)"
-            stroke="var(--monk-knob-rim)"
+            fill="var(--knom-knob-top)"
+            stroke="var(--knom-knob-rim)"
             strokeWidth={1}
           />
           {/* Indicator notch */}
@@ -145,7 +145,7 @@ export function Knob({
               y1={cy - 2}
               x2={cx}
               y2={cy - (r - 5)}
-              stroke="var(--monk-knob-mark)"
+              stroke="var(--knom-knob-mark)"
               strokeWidth={1.8}
               strokeLinecap="round"
             />
@@ -153,26 +153,26 @@ export function Knob({
         </svg>
       </button>
 
-      <span className="text-[9.5px] font-medium tracking-[0.06em] uppercase text-[var(--monk-text-muted)] whitespace-nowrap">
-        {dragging ? <span className="font-mono-num text-[var(--monk-accent)]">{readVal}</span> : label}
+      <span className="text-[9.5px] font-medium tracking-[0.06em] uppercase text-[var(--knom-text-muted)] whitespace-nowrap">
+        {dragging ? <span className="font-mono-num text-[var(--knom-accent)]">{readVal}</span> : label}
       </span>
 
       {showLfo && onLfoChange && (
         <div
-          className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 w-40 p-2.5 rounded-lg border border-[var(--monk-border-strong)] bg-[var(--monk-panel-elevated)] shadow-xl text-xs"
+          className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 w-40 p-2.5 rounded-lg border border-[var(--knom-border-strong)] bg-[var(--knom-panel-elevated)] shadow-xl text-xs"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex items-center justify-between mb-2">
-            <span className="font-medium text-[var(--monk-text)]">{label} LFO</span>
+            <span className="font-medium text-[var(--knom-text)]">{label} LFO</span>
             <button
               type="button"
               onClick={() => setShowLfo(false)}
-              className="text-[var(--monk-text-muted)] hover:text-[var(--monk-text)] px-1"
+              className="text-[var(--knom-text-muted)] hover:text-[var(--knom-text)] px-1"
             >
               ×
             </button>
           </div>
-          <label className="flex items-center justify-between mb-2 text-[11px] text-[var(--monk-text-muted)]">
+          <label className="flex items-center justify-between mb-2 text-[11px] text-[var(--knom-text-muted)]">
             <span>Enable</span>
             <input
               type="checkbox"
@@ -187,7 +187,7 @@ export function Knob({
             />
           </label>
           <div className="space-y-1.5">
-            <div className="flex justify-between text-[10px] text-[var(--monk-text-muted)]">
+            <div className="flex justify-between text-[10px] text-[var(--knom-text-muted)]">
               <span>Rate</span>
               <span className="font-mono-num">{(lfo?.rate ?? 0.4).toFixed(2)} Hz</span>
             </div>
@@ -204,9 +204,9 @@ export function Knob({
                   enabled: true,
                 })
               }
-              className="monk-range w-full"
+              className="knom-range w-full"
             />
-            <div className="flex justify-between text-[10px] text-[var(--monk-text-muted)]">
+            <div className="flex justify-between text-[10px] text-[var(--knom-text-muted)]">
               <span>Depth</span>
               <span className="font-mono-num">{Math.round((lfo?.depth ?? 0.2) * 100)}%</span>
             </div>
@@ -223,7 +223,7 @@ export function Knob({
                   enabled: true,
                 })
               }
-              className="monk-range w-full"
+              className="knom-range w-full"
             />
           </div>
         </div>

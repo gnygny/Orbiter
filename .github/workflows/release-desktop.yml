@@ -20,7 +20,7 @@ jobs:
             os: windows-latest
             args: --target x86_64-pc-windows-msvc
             target: x86_64-pc-windows-msvc
-            artifact_name: Monk-Windows-x64
+            artifact_name: Knom-Windows-x64
             artifact_path: |
               src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe
               src-tauri/target/x86_64-pc-windows-msvc/release/bundle/msi/*.msi
@@ -28,7 +28,7 @@ jobs:
             os: macos-latest
             args: --target universal-apple-darwin
             target: aarch64-apple-darwin,x86_64-apple-darwin
-            artifact_name: Monk-macOS-Universal
+            artifact_name: Knom-macOS-Universal
             artifact_path: |
               src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
               src-tauri/target/universal-apple-darwin/release/bundle/macos/*.app.tar.gz
@@ -36,7 +36,7 @@ jobs:
             os: ubuntu-22.04
             args: --target x86_64-unknown-linux-gnu
             target: x86_64-unknown-linux-gnu
-            artifact_name: Monk-Linux-x64
+            artifact_name: Knom-Linux-x64
             artifact_path: |
               src-tauri/target/x86_64-unknown-linux-gnu/release/bundle/appimage/*.AppImage
               src-tauri/target/x86_64-unknown-linux-gnu/release/bundle/deb/*.deb
@@ -63,7 +63,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '26'
-          cache: 'npm'
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -93,7 +92,7 @@ jobs:
         with:
           args: ${{ matrix.args }}
           tagName: v__VERSION__
-          releaseName: 'Monk v__VERSION__'
+          releaseName: 'Knom v__VERSION__'
           releaseBody: 'Native Tauri v2 desktop builds (Windows no-shell executable/installer, macOS Universal .dmg, Linux .AppImage/.deb). Zero Electron.'
           releaseDraft: true
           prerelease: false

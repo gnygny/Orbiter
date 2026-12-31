@@ -1,8 +1,8 @@
 [package]
-name = "monk-desktop"
+name = "knom-desktop"
 version = "1.0.0"
-description = "Monk — Microtonal Ambient Machine (native desktop executable, no shell)"
-authors = ["Monk Audio"]
+description = "Knom — Microtonal Ambient Machine (native desktop executable, no shell)"
+authors = ["Knom Audio"]
 edition = "2021"
 
 [build-dependencies]

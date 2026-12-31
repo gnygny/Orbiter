@@ -34,10 +34,10 @@ export function FxRack({ chain, onReorder, onUpdateSlot }: FxRackProps) {
   return (
     <div className="flex flex-col h-full gap-2.5">
       <div className="flex items-center justify-between">
-        <span className="text-[10.5px] font-semibold tracking-[0.08em] uppercase text-[var(--monk-text)]">
+        <span className="text-[10.5px] font-semibold tracking-[0.08em] uppercase text-[var(--knom-text)]">
           Studio FX
         </span>
-        <span className="text-[10px] text-[var(--monk-text-dim)]">Drag to reorder</span>
+        <span className="text-[10px] text-[var(--knom-text-dim)]">Drag to reorder</span>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 min-h-0">
@@ -75,10 +75,10 @@ export function FxRack({ chain, onReorder, onUpdateSlot }: FxRackProps) {
                 }}
                 className={`group flex flex-col gap-1 px-2 py-1.5 rounded border transition-colors ${
                   isOver
-                    ? 'border-[var(--monk-accent)] bg-[var(--monk-accent-soft)]'
+                    ? 'border-[var(--knom-accent)] bg-[var(--knom-accent-soft)]'
                     : isSelected
-                      ? 'border-[var(--monk-border-strong)] bg-[var(--monk-panel-elevated)]'
-                      : 'border-[var(--monk-border)] bg-[var(--monk-well)]/60'
+                      ? 'border-[var(--knom-border-strong)] bg-[var(--knom-panel-elevated)]'
+                      : 'border-[var(--knom-border)] bg-[var(--knom-well)]/60'
                 }`}
               >
                 <div className="flex items-center justify-between gap-1">
@@ -87,17 +87,17 @@ export function FxRack({ chain, onReorder, onUpdateSlot }: FxRackProps) {
                     onClick={() => setSelectedId(slot.id)}
                     className="flex items-center gap-1.5 text-left min-w-0 flex-1"
                   >
-                    <GripVertical className="w-3 h-3 text-[var(--monk-text-dim)] shrink-0 cursor-grab" />
+                    <GripVertical className="w-3 h-3 text-[var(--knom-text-dim)] shrink-0 cursor-grab" />
                     <span
                       className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                        slot.enabled ? 'bg-[var(--monk-accent)]' : 'bg-[var(--monk-border-strong)]'
+                        slot.enabled ? 'bg-[var(--knom-accent)]' : 'bg-[var(--knom-border-strong)]'
                       }`}
                     />
                     <div className="min-w-0">
-                      <div className="text-[10px] font-semibold tracking-[0.06em] uppercase text-[var(--monk-text)] truncate">
+                      <div className="text-[10px] font-semibold tracking-[0.06em] uppercase text-[var(--knom-text)] truncate">
                         {slot.label}
                       </div>
-                      <div className="text-[8.5px] tracking-[0.05em] uppercase text-[var(--monk-text-dim)] truncate">
+                      <div className="text-[8.5px] tracking-[0.05em] uppercase text-[var(--knom-text-dim)] truncate">
                         {slot.sublabel}
                       </div>
                     </div>
@@ -109,7 +109,7 @@ export function FxRack({ chain, onReorder, onUpdateSlot }: FxRackProps) {
                       aria-label={`Move ${slot.label} up`}
                       disabled={idx === 0}
                       onClick={() => onReorder(idx, idx - 1)}
-                      className="p-0.5 text-[var(--monk-text-dim)] hover:text-[var(--monk-text)] disabled:opacity-25 md:hidden"
+                      className="p-0.5 text-[var(--knom-text-dim)] hover:text-[var(--knom-text)] disabled:opacity-25 md:hidden"
                     >
                       <ArrowUp className="w-3 h-3" />
                     </button>
@@ -118,7 +118,7 @@ export function FxRack({ chain, onReorder, onUpdateSlot }: FxRackProps) {
                       aria-label={`Move ${slot.label} down`}
                       disabled={idx === chain.length - 1}
                       onClick={() => onReorder(idx, idx + 1)}
-                      className="p-0.5 text-[var(--monk-text-dim)] hover:text-[var(--monk-text)] disabled:opacity-25 md:hidden"
+                      className="p-0.5 text-[var(--knom-text-dim)] hover:text-[var(--knom-text)] disabled:opacity-25 md:hidden"
                     >
                       <ArrowDown className="w-3 h-3" />
                     </button>
@@ -128,7 +128,7 @@ export function FxRack({ chain, onReorder, onUpdateSlot }: FxRackProps) {
                       aria-pressed={slot.enabled}
                       onClick={() => onUpdateSlot(slot.id, { enabled: !slot.enabled })}
                       className={`p-1 rounded transition-colors ${
-                        slot.enabled ? 'text-[var(--monk-accent)]' : 'text-[var(--monk-text-dim)]'
+                        slot.enabled ? 'text-[var(--knom-accent)]' : 'text-[var(--knom-text-dim)]'
                       }`}
                     >
                       <Power className="w-3 h-3" />
@@ -137,9 +137,9 @@ export function FxRack({ chain, onReorder, onUpdateSlot }: FxRackProps) {
                 </div>
 
                 {/* Mini mix bar */}
-                <div className="h-[2px] w-full rounded-full bg-[var(--monk-border)] overflow-hidden">
+                <div className="h-[2px] w-full rounded-full bg-[var(--knom-border)] overflow-hidden">
                   <div
-                    className="h-full bg-[var(--monk-accent)] transition-all duration-150"
+                    className="h-full bg-[var(--knom-accent)] transition-all duration-150"
                     style={{ width: `${slot.enabled ? slot.mix * 100 : 0}%` }}
                   />
                 </div>
@@ -149,9 +149,9 @@ export function FxRack({ chain, onReorder, onUpdateSlot }: FxRackProps) {
         </div>
 
         {/* Right: Active slot parameter editor */}
-        <div className="flex flex-col justify-between p-2.5 rounded border border-[var(--monk-border)] bg-[var(--monk-well)]/60">
-          <div className="flex items-center justify-between gap-2 pb-2 border-b border-[var(--monk-border)]">
-            <span className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[var(--monk-text)] truncate">
+        <div className="flex flex-col justify-between p-2.5 rounded border border-[var(--knom-border)] bg-[var(--knom-well)]/60">
+          <div className="flex items-center justify-between gap-2 pb-2 border-b border-[var(--knom-border)]">
+            <span className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[var(--knom-text)] truncate">
               {selected.sublabel}
             </span>
             {selected.id === 'delay' && (
@@ -160,8 +160,8 @@ export function FxRack({ chain, onReorder, onUpdateSlot }: FxRackProps) {
                 onClick={() => onUpdateSlot(selected.id, { sync: !selected.sync })}
                 className={`px-1.5 py-0.5 rounded text-[9px] font-semibold border transition-colors ${
                   selected.sync
-                    ? 'border-[var(--monk-accent)] text-[var(--monk-accent)] bg-[var(--monk-accent-soft)]'
-                    : 'border-[var(--monk-border-strong)] text-[var(--monk-text-muted)]'
+                    ? 'border-[var(--knom-accent)] text-[var(--knom-accent)] bg-[var(--knom-accent-soft)]'
+                    : 'border-[var(--knom-border-strong)] text-[var(--knom-text-muted)]'
                 }`}
               >
                 SYNC
@@ -173,8 +173,8 @@ export function FxRack({ chain, onReorder, onUpdateSlot }: FxRackProps) {
                 onClick={() => onUpdateSlot(selected.id, { param3: (selected.param3 ?? 0) > 0.5 ? 0 : 1 })}
                 className={`px-1.5 py-0.5 rounded text-[9px] font-semibold border transition-colors ${
                   (selected.param3 ?? 0) > 0.5
-                    ? 'border-[var(--monk-accent)] text-[var(--monk-accent)] bg-[var(--monk-accent-soft)]'
-                    : 'border-[var(--monk-border-strong)] text-[var(--monk-text-muted)]'
+                    ? 'border-[var(--knom-accent)] text-[var(--knom-accent)] bg-[var(--knom-accent-soft)]'
+                    : 'border-[var(--knom-border-strong)] text-[var(--knom-text-muted)]'
                 }`}
               >
                 FREEZE

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { CircleDot, Download, Loader2, Plug, Sparkles, Square, X } from 'lucide-react';
 import { clonePatch } from '../synth/presets';
-import { STEM_META, type MidiDeviceInfo, type MonkPatch, type StemId } from '../synth/types';
+import { STEM_META, type MidiDeviceInfo, type KnomPatch, type StemId } from '../synth/types';
 import { safeFilename, triggerDownload } from '../synth/wavEncoder';
 
 export type ModalTab = 'ai' | 'export' | 'midi';
@@ -10,7 +10,7 @@ interface AiAndExportModalProps {
   open: boolean;
   tab: ModalTab;
   onChangeTab: (tab: ModalTab) => void;
-  currentPatch: MonkPatch;
+  currentPatch: KnomPatch;
   audioRunning: boolean;
   recording: boolean;
   elapsedSec: number;
@@ -23,7 +23,7 @@ interface AiAndExportModalProps {
   onStartRecording: () => void;
   onStopRecording: () => void;
   onDownloadStem: (id: 'master' | StemId) => void;
-  onApplyAiPatch: (patch: MonkPatch) => void;
+  onApplyAiPatch: (patch: KnomPatch) => void;
   onClose: () => void;
 }
 
@@ -125,7 +125,7 @@ export function AiAndExportModal({
 
   const handleDownloadPatchJson = () => {
     const blob = new Blob([JSON.stringify(currentPatch, null, 2)], { type: 'application/json' });
-    triggerDownload(blob, `${safeFilename(currentPatch.name)}.monk.json`);
+    triggerDownload(blob, `${safeFilename(currentPatch.name)}.knom.json`);
   };
 
   return (
@@ -134,9 +134,9 @@ export function AiAndExportModal({
         role="dialog"
         aria-label="Studio tools"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-xl rounded-xl border border-[var(--monk-border-strong)] bg-[var(--monk-panel)] shadow-2xl overflow-hidden"
+        className="w-full max-w-xl rounded-xl border border-[var(--knom-border-strong)] bg-[var(--knom-panel)] shadow-2xl overflow-hidden"
       >
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-[var(--monk-border)]">
+        <div className="flex items-center justify-between px-5 py-3.5 border-b border-[var(--knom-border)]">
           <div className="flex items-center gap-1">
             {([
               ['ai', 'AI Sound Designer'],
@@ -149,8 +149,8 @@ export function AiAndExportModal({
                 onClick={() => onChangeTab(id)}
                 className={`px-3 py-1.5 rounded text-xs font-medium transition-colors whitespace-nowrap ${
                   tab === id
-                    ? 'bg-[var(--monk-accent-soft)] text-[var(--monk-text)] border border-[var(--monk-accent)]'
-                    : 'text-[var(--monk-text-muted)] hover:text-[var(--monk-text)] border border-transparent'
+                    ? 'bg-[var(--knom-accent-soft)] text-[var(--knom-text)] border border-[var(--knom-accent)]'
+                    : 'text-[var(--knom-text-muted)] hover:text-[var(--knom-text)] border border-transparent'
                 }`}
               >
                 {label}
@@ -161,7 +161,7 @@ export function AiAndExportModal({
             type="button"
             aria-label="Close studio tools"
             onClick={onClose}
-            className="p-1.5 rounded text-[var(--monk-text-muted)] hover:text-[var(--monk-text)]"
+            className="p-1.5 rounded text-[var(--knom-text-muted)] hover:text-[var(--knom-text)]"
           >
             <X className="w-4 h-4" />
           </button>
@@ -171,10 +171,10 @@ export function AiAndExportModal({
           {tab === 'ai' && (
             <div className="space-y-4">
               <div>
-                <h3 className="font-display text-base font-semibold text-[var(--monk-text)]">
+                <h3 className="font-display text-base font-semibold text-[var(--knom-text)]">
                   Generate a living patch from description
                 </h3>
-                <p className="text-xs text-[var(--monk-text-muted)] mt-1">
+                <p className="text-xs text-[var(--knom-text-muted)] mt-1">
                   Describe the space, instruments, tuning mood, or texture. All three clusters, Voice 1 FM parameters, atmosphere, orbiter, and FX update immediately.
                 </p>
               </div>
@@ -184,7 +184,7 @@ export function AiAndExportModal({
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
                 placeholder="e.g., Warm bowed glass and choir inside a cavern tuned to Maqam Saba..."
-                className="w-full p-3 rounded-lg bg-[var(--monk-well)] border border-[var(--monk-border-strong)] text-sm text-[var(--monk-text)] placeholder:text-[var(--monk-text-dim)] focus-visible:outline-2 focus-visible:outline-[var(--monk-accent)]"
+                className="w-full p-3 rounded-lg bg-[var(--knom-well)] border border-[var(--knom-border-strong)] text-sm text-[var(--knom-text)] placeholder:text-[var(--knom-text-dim)] focus-visible:outline-2 focus-visible:outline-[var(--knom-accent)]"
               />
 
               <div className="flex flex-wrap gap-1.5">
@@ -193,7 +193,7 @@ export function AiAndExportModal({
                     key={idea}
                     type="button"
                     onClick={() => setPrompt(idea)}
-                    className="px-2.5 py-1 rounded border border-[var(--monk-border)] text-[11px] text-[var(--monk-text-muted)] hover:text-[var(--monk-text)] hover:border-[var(--monk-border-strong)] transition-colors text-left"
+                    className="px-2.5 py-1 rounded border border-[var(--knom-border)] text-[11px] text-[var(--knom-text-muted)] hover:text-[var(--knom-text)] hover:border-[var(--knom-border-strong)] transition-colors text-left"
                   >
                     {idea}
                   </button>
@@ -206,7 +206,7 @@ export function AiAndExportModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2 rounded-md border border-[var(--monk-border)] text-xs font-medium text-[var(--monk-text-muted)] hover:text-[var(--monk-text)]"
+                  className="px-4 py-2 rounded-md border border-[var(--knom-border)] text-xs font-medium text-[var(--knom-text-muted)] hover:text-[var(--knom-text)]"
                 >
                   Cancel
                 </button>
@@ -214,7 +214,7 @@ export function AiAndExportModal({
                   type="button"
                   disabled={generating}
                   onClick={handleGenerate}
-                  className="flex items-center gap-2 px-4 py-2 rounded-md bg-[var(--monk-accent)] text-white text-xs font-semibold hover:opacity-90 disabled:opacity-60"
+                  className="flex items-center gap-2 px-4 py-2 rounded-md bg-[var(--knom-accent)] text-white text-xs font-semibold hover:opacity-90 disabled:opacity-60"
                 >
                   {generating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
                   {generating ? 'Designing Patch...' : 'Generate Sound'}
@@ -226,20 +226,20 @@ export function AiAndExportModal({
           {tab === 'export' && (
             <div className="space-y-4">
               <div>
-                <h3 className="font-display text-base font-semibold text-[var(--monk-text)]">
+                <h3 className="font-display text-base font-semibold text-[var(--knom-text)]">
                   24-Bit WAV Recorder &amp; Stem Export
                 </h3>
-                <p className="text-xs text-[var(--monk-text-muted)] mt-1">
+                <p className="text-xs text-[var(--knom-text-muted)] mt-1">
                   Captures the master stereo mix alongside five discrete stems (Clusters I–III, Voice 1, and Atmosphere) simultaneously in lossless 24-bit PCM WAV.
                 </p>
               </div>
 
-              <div className="flex items-center justify-between gap-3 p-3.5 rounded-lg border border-[var(--monk-border-strong)] bg-[var(--monk-well)]">
+              <div className="flex items-center justify-between gap-3 p-3.5 rounded-lg border border-[var(--knom-border-strong)] bg-[var(--knom-well)]">
                 <div>
-                  <div className="font-mono-num text-lg font-medium text-[var(--monk-text)]">
+                  <div className="font-mono-num text-lg font-medium text-[var(--knom-text)]">
                     {new Date(elapsedSec * 1000).toISOString().slice(14, 19)}
                   </div>
-                  <div className="text-[11px] text-[var(--monk-text-muted)]">
+                  <div className="text-[11px] text-[var(--knom-text-muted)]">
                     {recording
                       ? 'Recording master + 5 stems...'
                       : !audioRunning
@@ -255,7 +255,7 @@ export function AiAndExportModal({
                     type="button"
                     disabled={!audioRunning}
                     onClick={onStartRecording}
-                    className="flex items-center gap-2 px-4 py-2 rounded-md bg-[var(--monk-accent)] text-white text-xs font-semibold disabled:opacity-40"
+                    className="flex items-center gap-2 px-4 py-2 rounded-md bg-[var(--knom-accent)] text-white text-xs font-semibold disabled:opacity-40"
                   >
                     <CircleDot className="w-3.5 h-3.5" />
                     Record Stems
@@ -264,7 +264,7 @@ export function AiAndExportModal({
                   <button
                     type="button"
                     onClick={onStopRecording}
-                    className="flex items-center gap-2 px-4 py-2 rounded-md bg-[var(--monk-text)] text-[var(--monk-bg)] text-xs font-semibold"
+                    className="flex items-center gap-2 px-4 py-2 rounded-md bg-[var(--knom-text)] text-[var(--knom-bg)] text-xs font-semibold"
                   >
                     <Square className="w-3.5 h-3.5" />
                     Stop &amp; Prepare
@@ -283,24 +283,24 @@ export function AiAndExportModal({
                         type="button"
                         disabled={!ready}
                         onClick={() => onDownloadStem(id)}
-                        className="flex items-center justify-between px-3 py-2 rounded border border-[var(--monk-border-strong)] bg-[var(--monk-panel-elevated)] text-xs text-[var(--monk-text)] hover:border-[var(--monk-accent)] disabled:opacity-35 transition-colors"
+                        className="flex items-center justify-between px-3 py-2 rounded border border-[var(--knom-border-strong)] bg-[var(--knom-panel-elevated)] text-xs text-[var(--knom-text)] hover:border-[var(--knom-accent)] disabled:opacity-35 transition-colors"
                       >
                         <span>{label}</span>
-                        <Download className="w-3.5 h-3.5 text-[var(--monk-accent)]" />
+                        <Download className="w-3.5 h-3.5 text-[var(--knom-accent)]" />
                       </button>
                     );
                   })}
                 </div>
               )}
 
-              <div className="flex items-center justify-between pt-3 border-t border-[var(--monk-border)]">
-                <span className="text-xs text-[var(--monk-text-muted)]">
-                  Save preset configuration (.monk.json)
+              <div className="flex items-center justify-between pt-3 border-t border-[var(--knom-border)]">
+                <span className="text-xs text-[var(--knom-text-muted)]">
+                  Save preset configuration (.knom.json)
                 </span>
                 <button
                   type="button"
                   onClick={handleDownloadPatchJson}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded border border-[var(--monk-border-strong)] text-xs text-[var(--monk-text)] hover:border-[var(--monk-accent)]"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded border border-[var(--knom-border-strong)] text-xs text-[var(--knom-text)] hover:border-[var(--knom-accent)]"
                 >
                   <Download className="w-3.5 h-3.5" />
                   Export Patch
@@ -312,27 +312,27 @@ export function AiAndExportModal({
           {tab === 'midi' && (
             <div className="space-y-4">
               <div>
-                <h3 className="font-display text-base font-semibold text-[var(--monk-text)]">
+                <h3 className="font-display text-base font-semibold text-[var(--knom-text)]">
                   Hardware MIDI &amp; Expression Mapping
                 </h3>
-                <p className="text-xs text-[var(--monk-text-muted)] mt-1">
+                <p className="text-xs text-[var(--knom-text-muted)] mt-1">
                   Connect any USB/Bluetooth MIDI keyboard or MPE controller. Notes auto-quantize to the active scale, Maqam, or custom EDO. Pitch bend glides smoothly, Mod Wheel/CC74 sweeps filters, and aftertouch drives FM depth.
                 </p>
               </div>
 
-              <div className="flex items-center justify-between gap-3 p-3.5 rounded-lg border border-[var(--monk-border)] bg-[var(--monk-well)]">
+              <div className="flex items-center justify-between gap-3 p-3.5 rounded-lg border border-[var(--knom-border)] bg-[var(--knom-well)]">
                 <div className="text-xs">
-                  <div className="font-medium text-[var(--monk-text)]">
+                  <div className="font-medium text-[var(--knom-text)]">
                     {midiConnected ? `${midiDevices.length} MIDI input(s) active` : 'Not connected'}
                   </div>
-                  <div className="text-[var(--monk-text-muted)] mt-0.5">
+                  <div className="text-[var(--knom-text-muted)] mt-0.5">
                     {midiError ?? 'Click Connect to scan attached MIDI controllers'}
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={onConnectMidi}
-                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[var(--monk-accent)] text-white text-xs font-semibold hover:opacity-90 whitespace-nowrap"
+                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[var(--knom-accent)] text-white text-xs font-semibold hover:opacity-90 whitespace-nowrap"
                 >
                   <Plug className="w-3.5 h-3.5" />
                   {midiConnected ? 'Rescan' : 'Connect MIDI'}
@@ -341,13 +341,13 @@ export function AiAndExportModal({
 
               {midiDevices.length > 0 && (
                 <div className="space-y-1.5">
-                  <label htmlFor="midi-input-select" className="text-xs font-medium text-[var(--monk-text-muted)]">
+                  <label htmlFor="midi-input-select" className="text-xs font-medium text-[var(--knom-text-muted)]">
                     Active Input
                   </label>
                   <select
                     id="midi-input-select"
                     onChange={(e) => onSelectMidiInput(e.target.value)}
-                    className="w-full h-9 px-3 rounded bg-[var(--monk-well)] border border-[var(--monk-border-strong)] text-xs text-[var(--monk-text)]"
+                    className="w-full h-9 px-3 rounded bg-[var(--knom-well)] border border-[var(--knom-border-strong)] text-xs text-[var(--knom-text)]"
                   >
                     <option value="all">All Connected MIDI Devices</option>
                     {midiDevices.map((d) => (

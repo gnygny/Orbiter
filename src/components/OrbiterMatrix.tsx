@@ -110,7 +110,7 @@ const PALETTE_ORDER: OrbiterPaletteId[] = ['ember', 'aurora', 'prism', 'solstice
 const STEM_IDS: StemId[] = ['cluster1', 'cluster2', 'cluster3', 'voice1', 'atmosphere'];
 const GRID = 16;
 const TRAIL_LEN = 22;
-const STORAGE_PALETTE = 'monk_orbiter_palette_v1';
+const STORAGE_PALETTE = 'knom_orbiter_palette_v1';
 
 function hexToRgb(hex: string): Rgb {
   const clean = hex.replace('#', '');
@@ -804,13 +804,13 @@ export function OrbiterMatrix({ orbiter, getTelemetry, onChange, onExpand3D }: O
             aria-pressed={orbiter.enabled}
             className={`w-4 h-4 rounded-full border flex items-center justify-center transition-colors shrink-0 ${
               orbiter.enabled
-                ? 'border-[var(--monk-accent)] text-[var(--monk-accent)]'
-                : 'border-[var(--monk-border-strong)] text-[var(--monk-text-dim)]'
+                ? 'border-[var(--knom-accent)] text-[var(--knom-accent)]'
+                : 'border-[var(--knom-border-strong)] text-[var(--knom-text-dim)]'
             }`}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-current" />
           </button>
-          <span className="text-[10.5px] font-semibold tracking-[0.08em] uppercase text-[var(--monk-text)] truncate">
+          <span className="text-[10.5px] font-semibold tracking-[0.08em] uppercase text-[var(--knom-text)] truncate">
             Orbiter
           </span>
         </div>
@@ -832,7 +832,7 @@ export function OrbiterMatrix({ orbiter, getTelemetry, onChange, onExpand3D }: O
                     emitPulse(0.5, 0.5, p.swatch, 0.72, 0.72);
                   }}
                   className={`w-2.5 h-2.5 rounded-full transition-transform ${
-                    active ? 'scale-125 ring-1 ring-offset-1 ring-offset-[var(--monk-bg)] ring-[var(--monk-text)]' : 'opacity-65 hover:opacity-100'
+                    active ? 'scale-125 ring-1 ring-offset-1 ring-offset-[var(--knom-bg)] ring-[var(--knom-text)]' : 'opacity-65 hover:opacity-100'
                   }`}
                   style={{ backgroundColor: p.swatch }}
                 />
@@ -843,7 +843,7 @@ export function OrbiterMatrix({ orbiter, getTelemetry, onChange, onExpand3D }: O
           <button
             type="button"
             onClick={onExpand3D}
-            className="text-[10px] font-medium px-2 py-0.5 rounded border border-[var(--monk-border-strong)] text-[var(--monk-text-muted)] hover:text-[var(--monk-text)] hover:border-[var(--monk-accent)] transition-colors whitespace-nowrap"
+            className="text-[10px] font-medium px-2 py-0.5 rounded border border-[var(--knom-border-strong)] text-[var(--knom-text-muted)] hover:text-[var(--knom-text)] hover:border-[var(--knom-accent)] transition-colors whitespace-nowrap"
           >
             3D Stage
           </button>
@@ -857,7 +857,7 @@ export function OrbiterMatrix({ orbiter, getTelemetry, onChange, onExpand3D }: O
           onChange({ mode: e.target.value as OrbiterState['mode'] });
           emitPulse(0.5, 0.5, activePal.ringColor, 0.68, 0.65);
         }}
-        className="w-full h-7 px-2 rounded bg-[var(--monk-well)] border border-[var(--monk-border)] text-[11px] font-medium uppercase tracking-[0.05em] text-[var(--monk-text)] focus-visible:outline-2 focus-visible:outline-[var(--monk-accent)]"
+        className="w-full h-7 px-2 rounded bg-[var(--knom-well)] border border-[var(--knom-border)] text-[11px] font-medium uppercase tracking-[0.05em] text-[var(--knom-text)] focus-visible:outline-2 focus-visible:outline-[var(--knom-accent)]"
       >
         {ORBITER_MODES.map((m) => (
           <option key={m} value={m}>
@@ -868,7 +868,7 @@ export function OrbiterMatrix({ orbiter, getTelemetry, onChange, onExpand3D }: O
 
       <div
         ref={containerRef}
-        className="relative flex-1 min-h-[146px] rounded-md overflow-hidden border border-[var(--monk-border-strong)] bg-[var(--monk-well)]"
+        className="relative flex-1 min-h-[146px] rounded-md overflow-hidden border border-[var(--knom-border-strong)] bg-[var(--knom-well)]"
       >
         <canvas
           ref={canvasRef}
@@ -900,7 +900,7 @@ export function OrbiterMatrix({ orbiter, getTelemetry, onChange, onExpand3D }: O
                 }
               }, 900);
             }}
-            className="flex items-center gap-1 text-[9px] font-mono-num text-[var(--monk-text-muted)] hover:text-[var(--monk-text)] transition-colors"
+            className="flex items-center gap-1 text-[9px] font-mono-num text-[var(--knom-text-muted)] hover:text-[var(--knom-text)] transition-colors"
           >
             <span
               className="w-1.5 h-1.5 rounded-full"

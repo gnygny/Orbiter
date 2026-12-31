@@ -170,10 +170,10 @@ export function MicrotonalKeyboard({
     <div className="flex flex-col gap-2.5">
       {/* Performance header toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.08em] uppercase text-[var(--monk-text)]">
+        <div className="flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.08em] uppercase text-[var(--knom-text)]">
           <span>Performance</span>
-          <span className="text-[var(--monk-border-strong)]">|</span>
-          <span className="text-[var(--monk-text-muted)]">{scaleObj.name}</span>
+          <span className="text-[var(--knom-border-strong)]">|</span>
+          <span className="text-[var(--knom-text-muted)]">{scaleObj.name}</span>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
@@ -183,8 +183,8 @@ export function MicrotonalKeyboard({
             aria-pressed={keyboard.microtone}
             className={`px-2.5 py-1 rounded text-[10px] font-semibold tracking-[0.06em] uppercase border transition-colors whitespace-nowrap ${
               keyboard.microtone
-                ? 'border-[var(--monk-accent)] bg-[var(--monk-panel-elevated)] text-[var(--monk-text)]'
-                : 'border-[var(--monk-border)] text-[var(--monk-text-muted)]'
+                ? 'border-[var(--knom-accent)] bg-[var(--knom-panel-elevated)] text-[var(--knom-text)]'
+                : 'border-[var(--knom-border)] text-[var(--knom-text-muted)]'
             }`}
           >
             Microtone
@@ -195,8 +195,8 @@ export function MicrotonalKeyboard({
             aria-pressed={keyboard.lockKey}
             className={`px-2.5 py-1 rounded text-[10px] font-semibold tracking-[0.06em] uppercase border transition-colors whitespace-nowrap ${
               keyboard.lockKey
-                ? 'border-[var(--monk-accent)] bg-[var(--monk-panel-elevated)] text-[var(--monk-text)]'
-                : 'border-[var(--monk-border)] text-[var(--monk-text-muted)]'
+                ? 'border-[var(--knom-accent)] bg-[var(--knom-panel-elevated)] text-[var(--knom-text)]'
+                : 'border-[var(--knom-border)] text-[var(--knom-text-muted)]'
             }`}
           >
             Lock Key
@@ -206,8 +206,8 @@ export function MicrotonalKeyboard({
             onClick={() => setShowTune((v) => !v)}
             className={`flex items-center gap-1 px-2.5 py-1 rounded text-[10px] font-semibold tracking-[0.06em] uppercase border transition-colors whitespace-nowrap ${
               showTune
-                ? 'border-[var(--monk-accent)] bg-[var(--monk-accent-soft)] text-[var(--monk-accent)]'
-                : 'border-[var(--monk-border)] text-[var(--monk-text-muted)] hover:text-[var(--monk-text)]'
+                ? 'border-[var(--knom-accent)] bg-[var(--knom-accent-soft)] text-[var(--knom-accent)]'
+                : 'border-[var(--knom-border)] text-[var(--knom-text-muted)] hover:text-[var(--knom-text)]'
             }`}
           >
             <SlidersHorizontal className="w-3 h-3" />
@@ -216,7 +216,7 @@ export function MicrotonalKeyboard({
           <button
             type="button"
             onClick={cyclePressTarget}
-            className="px-2.5 py-1 rounded text-[10px] font-semibold tracking-[0.06em] uppercase border border-[var(--monk-border)] text-[var(--monk-text-muted)] hover:text-[var(--monk-text)] whitespace-nowrap"
+            className="px-2.5 py-1 rounded text-[10px] font-semibold tracking-[0.06em] uppercase border border-[var(--knom-border)] text-[var(--knom-text-muted)] hover:text-[var(--knom-text)] whitespace-nowrap"
           >
             Press: {keyboard.pressTarget}
           </button>
@@ -225,8 +225,8 @@ export function MicrotonalKeyboard({
             onClick={cycleAutoPress}
             className={`px-2.5 py-1 rounded text-[10px] font-semibold tracking-[0.06em] uppercase border transition-colors whitespace-nowrap ${
               keyboard.autoPress !== 'OFF'
-                ? 'border-[var(--monk-accent)] bg-[var(--monk-accent-soft)] text-[var(--monk-accent)]'
-                : 'border-[var(--monk-border)] text-[var(--monk-text-muted)]'
+                ? 'border-[var(--knom-accent)] bg-[var(--knom-accent-soft)] text-[var(--knom-accent)]'
+                : 'border-[var(--knom-border)] text-[var(--knom-text-muted)]'
             }`}
           >
             Auto: {keyboard.autoPress}
@@ -234,7 +234,7 @@ export function MicrotonalKeyboard({
           <button
             type="button"
             onClick={cycleMidiSplit}
-            className="px-2.5 py-1 rounded text-[10px] font-semibold tracking-[0.06em] uppercase border border-[var(--monk-border)] text-[var(--monk-text-muted)] hover:text-[var(--monk-text)] whitespace-nowrap"
+            className="px-2.5 py-1 rounded text-[10px] font-semibold tracking-[0.06em] uppercase border border-[var(--knom-border)] text-[var(--knom-text-muted)] hover:text-[var(--knom-text)] whitespace-nowrap"
           >
             MIDI: {keyboard.midiSplit}
           </button>
@@ -246,7 +246,7 @@ export function MicrotonalKeyboard({
                 onReleaseAll();
               }}
               aria-label="Clear pinned notes"
-              className="flex items-center gap-1 px-2 py-1 rounded text-[10px] font-medium border border-[var(--monk-border-strong)] text-[var(--monk-text)] hover:border-[var(--monk-accent)]"
+              className="flex items-center gap-1 px-2 py-1 rounded text-[10px] font-medium border border-[var(--knom-border-strong)] text-[var(--knom-text)] hover:border-[var(--knom-accent)]"
             >
               <Pin className="w-3 h-3" />
               {pinned.length}
@@ -258,16 +258,16 @@ export function MicrotonalKeyboard({
 
       {/* Inline Custom Scale & EDO Tuning bar */}
       {showTune && (
-        <div className="flex flex-wrap items-center gap-3 p-2.5 rounded border border-[var(--monk-border-strong)] bg-[var(--monk-well)]">
+        <div className="flex flex-wrap items-center gap-3 p-2.5 rounded border border-[var(--knom-border-strong)] bg-[var(--knom-well)]">
           <div className="flex items-center gap-2">
-            <label htmlFor="tune-scale-select" className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--monk-text-muted)]">
+            <label htmlFor="tune-scale-select" className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--knom-text-muted)]">
               Scale
             </label>
             <select
               id="tune-scale-select"
               value={scaleId}
               onChange={(e) => onChangeScale(e.target.value)}
-              className="h-7 px-2 rounded bg-[var(--monk-panel)] border border-[var(--monk-border)] text-xs text-[var(--monk-text)]"
+              className="h-7 px-2 rounded bg-[var(--knom-panel)] border border-[var(--knom-border)] text-xs text-[var(--knom-text)]"
             >
               {SCALES.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -278,7 +278,7 @@ export function MicrotonalKeyboard({
           </div>
 
           <div className="flex items-center gap-2">
-            <label htmlFor="tune-edo-range" className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--monk-text-muted)]">
+            <label htmlFor="tune-edo-range" className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--knom-text-muted)]">
               Custom EDO
             </label>
             <input
@@ -289,12 +289,12 @@ export function MicrotonalKeyboard({
               step={1}
               value={customEdo}
               onChange={(e) => onChangeScale('custom-edo', Number(e.target.value))}
-              className="monk-range w-28"
+              className="knom-range w-28"
             />
-            <span className="font-mono-num text-[11px] text-[var(--monk-accent)] w-12">{customEdo}-EDO</span>
+            <span className="font-mono-num text-[11px] text-[var(--knom-accent)] w-12">{customEdo}-EDO</span>
           </div>
 
-          <p className="text-[11px] text-[var(--monk-text-muted)] flex-1 min-w-[200px]">
+          <p className="text-[11px] text-[var(--knom-text-muted)] flex-1 min-w-[200px]">
             {scaleObj.description}
           </p>
         </div>
@@ -315,22 +315,22 @@ export function MicrotonalKeyboard({
               aria-pressed={keyboard.hold}
               className={`h-7 px-2 rounded text-[10px] font-semibold tracking-[0.06em] uppercase border transition-colors ${
                 keyboard.hold
-                  ? 'border-[var(--monk-accent)] bg-[var(--monk-accent)] text-white'
-                  : 'border-[var(--monk-border-strong)] bg-[var(--monk-well)] text-[var(--monk-text-muted)]'
+                  ? 'border-[var(--knom-accent)] bg-[var(--knom-accent)] text-white'
+                  : 'border-[var(--knom-border-strong)] bg-[var(--knom-well)] text-[var(--knom-text-muted)]'
               }`}
             >
               Hold
             </button>
-            <div className="flex-1 flex items-center justify-between h-7 px-1 rounded border border-[var(--monk-border)] bg-[var(--monk-well)]">
+            <div className="flex-1 flex items-center justify-between h-7 px-1 rounded border border-[var(--knom-border)] bg-[var(--knom-well)]">
               <button
                 type="button"
                 aria-label="Octave down"
                 onClick={() => onChangeKeyboard({ octave: Math.max(1, keyboard.octave - 1) })}
-                className="text-[var(--monk-text-muted)] hover:text-[var(--monk-text)] p-0.5"
+                className="text-[var(--knom-text-muted)] hover:text-[var(--knom-text)] p-0.5"
               >
                 <ChevronLeft className="w-3 h-3" />
               </button>
-              <span className="font-mono-num text-[10px] text-[var(--monk-text)] whitespace-nowrap">
+              <span className="font-mono-num text-[10px] text-[var(--knom-text)] whitespace-nowrap">
                 {STRIP_NOTE_LABELS[keyboard.rootNote]}
                 {keyboard.octave}
               </span>
@@ -338,7 +338,7 @@ export function MicrotonalKeyboard({
                 type="button"
                 aria-label="Octave up"
                 onClick={() => onChangeKeyboard({ octave: Math.min(5, keyboard.octave + 1) })}
-                className="text-[var(--monk-text-muted)] hover:text-[var(--monk-text)] p-0.5"
+                className="text-[var(--knom-text-muted)] hover:text-[var(--knom-text)] p-0.5"
               >
                 <ChevronRight className="w-3 h-3" />
               </button>
@@ -353,14 +353,14 @@ export function MicrotonalKeyboard({
                 onPointerUp={(e) => handleStripDrag(e, 'pitch', true)}
                 onPointerCancel={(e) => handleStripDrag(e, 'pitch', true)}
                 aria-label="Pitch bend touch strip"
-                className="relative w-full flex-1 rounded bg-[var(--monk-well)] border border-[var(--monk-border-strong)] cursor-ns-resize touch-none overflow-hidden"
+                className="relative w-full flex-1 rounded bg-[var(--knom-well)] border border-[var(--knom-border-strong)] cursor-ns-resize touch-none overflow-hidden"
               >
                 <div
-                  className="absolute left-1 right-1 h-2 rounded-[2px] bg-[var(--monk-text)] -translate-y-1/2"
+                  className="absolute left-1 right-1 h-2 rounded-[2px] bg-[var(--knom-text)] -translate-y-1/2"
                   style={{ top: `${(1 - (keyboard.pitchStrip + 1) / 2) * 100}%` }}
                 />
               </div>
-              <span className="text-[8.5px] font-semibold tracking-[0.06em] uppercase text-[var(--monk-text-dim)]">
+              <span className="text-[8.5px] font-semibold tracking-[0.06em] uppercase text-[var(--knom-text-dim)]">
                 Pitch
               </span>
             </div>
@@ -371,18 +371,18 @@ export function MicrotonalKeyboard({
                 onPointerMove={(e) => handleStripDrag(e, 'filter', false)}
                 onPointerUp={(e) => handleStripDrag(e, 'filter', false)}
                 aria-label="Filter cutoff touch strip"
-                className="relative w-full flex-1 rounded bg-[var(--monk-well)] border border-[var(--monk-border-strong)] cursor-ns-resize touch-none overflow-hidden"
+                className="relative w-full flex-1 rounded bg-[var(--knom-well)] border border-[var(--knom-border-strong)] cursor-ns-resize touch-none overflow-hidden"
               >
                 <div
-                  className="absolute left-0 right-0 bottom-0 bg-[var(--monk-accent)]/30"
+                  className="absolute left-0 right-0 bottom-0 bg-[var(--knom-accent)]/30"
                   style={{ height: `${keyboard.filterStrip * 100}%` }}
                 />
                 <div
-                  className="absolute left-1 right-1 h-2 rounded-[2px] bg-[var(--monk-accent)] -translate-y-1/2"
+                  className="absolute left-1 right-1 h-2 rounded-[2px] bg-[var(--knom-accent)] -translate-y-1/2"
                   style={{ top: `${(1 - keyboard.filterStrip) * 100}%` }}
                 />
               </div>
-              <span className="text-[8.5px] font-semibold tracking-[0.06em] uppercase text-[var(--monk-text-dim)]">
+              <span className="text-[8.5px] font-semibold tracking-[0.06em] uppercase text-[var(--knom-text-dim)]">
                 Flt Cut
               </span>
             </div>
@@ -416,16 +416,16 @@ export function MicrotonalKeyboard({
               setPinned((prev) => [...prev.slice(-5), { semi, label: resolved.noteLabel, cents: resolved.centsOffset }]);
               onNoteOn(id, semi, 0.72, 0.5);
             }}
-            className="relative flex-1 min-h-[104px] rounded-md border border-[var(--monk-border-strong)] bg-[var(--monk-well)] touchplate-grooves overflow-hidden cursor-crosshair select-none touch-none"
+            className="relative flex-1 min-h-[104px] rounded-md border border-[var(--knom-border-strong)] bg-[var(--knom-well)] touchplate-grooves overflow-hidden cursor-crosshair select-none touch-none"
           >
             {/* Octave grid guides */}
-            <div className="absolute top-1 left-2 text-[8.5px] font-mono-num uppercase text-[var(--monk-text-dim)] pointer-events-none">
+            <div className="absolute top-1 left-2 text-[8.5px] font-mono-num uppercase text-[var(--knom-text-dim)] pointer-events-none">
               Root
             </div>
-            <div className="absolute top-1 left-1/2 -translate-x-1/2 text-[8.5px] font-mono-num uppercase text-[var(--monk-text-dim)] pointer-events-none">
+            <div className="absolute top-1 left-1/2 -translate-x-1/2 text-[8.5px] font-mono-num uppercase text-[var(--knom-text-dim)] pointer-events-none">
               +1 Oct
             </div>
-            <div className="absolute top-1 right-2 text-[8.5px] font-mono-num uppercase text-[var(--monk-text-dim)] pointer-events-none">
+            <div className="absolute top-1 right-2 text-[8.5px] font-mono-num uppercase text-[var(--knom-text-dim)] pointer-events-none">
               +2 Oct
             </div>
 
@@ -446,13 +446,13 @@ export function MicrotonalKeyboard({
                         ? 'rgba(240, 232, 220, 0.08)'
                         : 'rgba(240, 232, 220, 0.035)',
                     borderColor: m.isRoot
-                      ? 'var(--monk-accent)'
-                      : 'var(--monk-border-strong)',
+                      ? 'var(--knom-accent)'
+                      : 'var(--knom-border-strong)',
                   }}
                 />
                 <span
                   className={`absolute bottom-1 text-[9px] font-mono-num ${
-                    m.isRoot ? 'text-[var(--monk-accent)] font-semibold' : 'text-[var(--monk-text-muted)]'
+                    m.isRoot ? 'text-[var(--knom-accent)] font-semibold' : 'text-[var(--knom-text-muted)]'
                   }`}
                 >
                   {m.label}
@@ -464,10 +464,10 @@ export function MicrotonalKeyboard({
             {pinned.map((p, idx) => (
               <div
                 key={`${p.label}-${idx}`}
-                className="absolute top-2 bottom-2 w-[3px] -translate-x-1/2 bg-[var(--monk-accent)]/80 rounded-full pointer-events-none"
+                className="absolute top-2 bottom-2 w-[3px] -translate-x-1/2 bg-[var(--knom-accent)]/80 rounded-full pointer-events-none"
                 style={{ left: `${(p.semi / TOTAL_SEMITONES) * 100}%` }}
               >
-                <span className="absolute top-0 left-2 px-1 py-0.5 rounded text-[9px] font-mono-num bg-[var(--monk-accent)] text-white whitespace-nowrap">
+                <span className="absolute top-0 left-2 px-1 py-0.5 rounded text-[9px] font-mono-num bg-[var(--knom-accent)] text-white whitespace-nowrap">
                   {p.label} {formatCents(p.cents)}
                 </span>
               </div>
@@ -476,17 +476,17 @@ export function MicrotonalKeyboard({
             {/* Active live touch cursor & cent readout */}
             {readout && (
               <div
-                className="absolute top-0 bottom-0 w-[2px] -translate-x-1/2 bg-[var(--monk-accent)] pointer-events-none"
+                className="absolute top-0 bottom-0 w-[2px] -translate-x-1/2 bg-[var(--knom-accent)] pointer-events-none"
                 style={{ left: `${Math.max(2, Math.min(98, readout.semi))}%` }}
               >
-                <div className="absolute top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-[var(--monk-panel-elevated)] border border-[var(--monk-accent)] text-[10px] font-mono-num text-[var(--monk-text)] whitespace-nowrap shadow-md">
+                <div className="absolute top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-[var(--knom-panel-elevated)] border border-[var(--knom-accent)] text-[10px] font-mono-num text-[var(--knom-text)] whitespace-nowrap shadow-md">
                   {readout.label} {formatCents(readout.cents)}
                 </div>
               </div>
             )}
           </div>
 
-          <div className="flex items-center justify-between text-[9px] tracking-[0.05em] uppercase text-[var(--monk-text-dim)] px-0.5">
+          <div className="flex items-center justify-between text-[9px] tracking-[0.05em] uppercase text-[var(--knom-text-dim)] px-0.5">
             <span className="truncate">
               Fretless glide + soft magnet · Slide X: pitch · Y: {keyboard.pressTarget.toLowerCase()} · Shift / Right-click: pin note
             </span>

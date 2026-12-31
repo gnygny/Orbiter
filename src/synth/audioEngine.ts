@@ -5,7 +5,7 @@ import type {
   ClusterEngine,
   FilterModel,
   FxSlot,
-  MonkPatch,
+  KnomPatch,
   StemId,
   Voice1Engine,
 } from './types';
@@ -89,9 +89,9 @@ const VOICE1_FM_MAP: Record<
 
 const MAX_POLYPHONY = 16;
 
-export class MonkAudioEngine {
+export class KnomAudioEngine {
   private ctx: AudioContext | null = null;
-  private patch: MonkPatch | null = null;
+  private patch: KnomPatch | null = null;
   private running = false;
 
   // Buses
@@ -167,7 +167,7 @@ export class MonkAudioEngine {
     return this.running;
   }
 
-  public async ensureStarted(patch: MonkPatch): Promise<void> {
+  public async ensureStarted(patch: KnomPatch): Promise<void> {
     this.patch = patch;
     if (!this.ctx) {
       const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
@@ -244,7 +244,7 @@ export class MonkAudioEngine {
     return impulse;
   }
 
-  private buildGraph(ctx: AudioContext, patch: MonkPatch): void {
+  private buildGraph(ctx: AudioContext, patch: KnomPatch): void {
     // Master output chain
     this.masterComp = ctx.createDynamicsCompressor();
     this.masterComp.threshold.value = -10;
@@ -603,7 +603,7 @@ export class MonkAudioEngine {
     }
   }
 
-  public applyPatch(patch: MonkPatch): void {
+  public applyPatch(patch: KnomPatch): void {
     this.patch = patch;
     if (!this.ctx || !this.masterGain || !this.filterL || !this.filterR) return;
     const ctx = this.ctx;

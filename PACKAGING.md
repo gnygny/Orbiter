@@ -1,14 +1,14 @@
 # Packaging & Multi-Platform Builds
 
-Monk builds native, **Electron-free** executables and DAW plugins via GitHub Actions:
+Knom builds native, **Electron-free** executables and DAW plugins via GitHub Actions:
 
 | Target | Technology | Output | No Console / Shell |
 | --- | --- | --- | --- |
 | **Windows x64** | Tauri v2 (Rust + WebView2) | `.exe` (NSIS) & `.msi` | Yes (`windows_subsystem = "windows"`) |
 | **macOS Universal** | Tauri v2 (Rust + WKWebView) | `.dmg` & `.app` (`arm64` + `x86_64`) | Yes (native `.app` bundle) |
 | **Linux x64** | Tauri v2 (Rust + WebKitGTK 4.1) | `.AppImage` & `.deb` | Yes (desktop binary) |
-| **Android** | Capacitor + Gradle (Java 21) | `Monk-debug.apk` & `Monk-release-unsigned.apk` | Yes (Android app) |
-| **VST3 + CLAP Plugins** | Rust `nih-plug` (`vst3-plugin/`) | `Monk.vst3` & `Monk.clap` (Win/Mac/Linux) | Yes (native DSP binary) |
+| **Android** | Capacitor + Gradle (Java 21) | `Knom-debug.apk` & `Knom-release-unsigned.apk` | Yes (Android app) |
+| **VST3 + CLAP Plugins** | Rust `nih-plug` (`vst3-plugin/`) | `Knom.vst3` & `Knom.clap` (Win/Mac/Linux) | Yes (native DSP binary) |
 
 ## Node.js Version
 
@@ -30,7 +30,7 @@ All GitHub Actions workflows use **Node.js 26 LTS (`Lithium`)**. `package.json` 
 
 - **Windows**: Add certificate secrets (`TAURI_SIGNING_PRIVATE_KEY` or EV Authenticode cert) if you want SmartScreen-trusted installers.
 - **macOS**: Add Apple Developer ID secrets (`APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_ID`, `APPLE_PASSWORD`, `APPLE_TEAM_ID`) for Gatekeeper notarization.
-- **Android**: Sign `Monk-release-unsigned.apk` with your own keystore via `apksigner` before Play Store upload.
+- **Android**: Sign `Knom-release-unsigned.apk` with your own keystore via `apksigner` before Play Store upload.
 
 ## Note on the VST3 / CLAP Engine
 

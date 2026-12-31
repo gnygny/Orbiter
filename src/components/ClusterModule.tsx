@@ -41,17 +41,17 @@ export function ClusterModule({
             aria-pressed={cluster.enabled}
             className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
               cluster.enabled
-                ? 'border-[var(--monk-accent)] text-[var(--monk-accent)] bg-[var(--monk-accent-soft)]'
-                : 'border-[var(--monk-border-strong)] text-[var(--monk-text-dim)]'
+                ? 'border-[var(--knom-accent)] text-[var(--knom-accent)] bg-[var(--knom-accent-soft)]'
+                : 'border-[var(--knom-border-strong)] text-[var(--knom-text-dim)]'
             }`}
           >
             <Power className="w-2.5 h-2.5" />
           </button>
-          <span className="text-[10.5px] font-semibold tracking-[0.08em] uppercase text-[var(--monk-text)] truncate">
+          <span className="text-[10.5px] font-semibold tracking-[0.08em] uppercase text-[var(--knom-text)] truncate">
             {title}
           </span>
         </div>
-        <span className="text-[9.5px] font-mono-num text-[var(--monk-text-dim)] shrink-0">6V</span>
+        <span className="text-[9.5px] font-mono-num text-[var(--knom-text-dim)] shrink-0">6V</span>
       </div>
 
       {/* Engine selector */}
@@ -59,7 +59,7 @@ export function ClusterModule({
         aria-label={`${title} engine`}
         value={cluster.engine}
         onChange={(e) => onChange({ engine: e.target.value as ClusterState['engine'] })}
-        className="w-full h-7 px-2 rounded bg-[var(--monk-well)] border border-[var(--monk-border)] text-[11px] font-medium uppercase tracking-[0.04em] text-[var(--monk-text)] focus-visible:outline-2 focus-visible:outline-[var(--monk-accent)]"
+        className="w-full h-7 px-2 rounded bg-[var(--knom-well)] border border-[var(--knom-border)] text-[11px] font-medium uppercase tracking-[0.04em] text-[var(--knom-text)] focus-visible:outline-2 focus-visible:outline-[var(--knom-accent)]"
       >
         {CLUSTER_ENGINES.map((eng) => (
           <option key={eng} value={eng}>
@@ -74,7 +74,7 @@ export function ClusterModule({
           aria-label={`${title} envelope mode`}
           value={cluster.mode}
           onChange={(e) => onChange({ mode: e.target.value as ClusterMode })}
-          className="h-6 px-1.5 rounded bg-[var(--monk-well)] border border-[var(--monk-border)] text-[10px] font-medium uppercase text-[var(--monk-text-muted)]"
+          className="h-6 px-1.5 rounded bg-[var(--knom-well)] border border-[var(--knom-border)] text-[10px] font-medium uppercase text-[var(--knom-text-muted)]"
         >
           {MODES.map((m) => (
             <option key={m} value={m}>
@@ -86,7 +86,7 @@ export function ClusterModule({
           aria-label={`${title} voicing`}
           value={cluster.voicing}
           onChange={(e) => onChange({ voicing: e.target.value as VoicingMode })}
-          className="h-6 px-1.5 rounded bg-[var(--monk-well)] border border-[var(--monk-border)] text-[10px] font-medium uppercase text-[var(--monk-text-muted)]"
+          className="h-6 px-1.5 rounded bg-[var(--knom-well)] border border-[var(--knom-border)] text-[10px] font-medium uppercase text-[var(--knom-text-muted)]"
         >
           {VOICINGS.map((v) => (
             <option key={v} value={v}>
@@ -97,7 +97,7 @@ export function ClusterModule({
       </div>
 
       {/* 6 vertical harmonic voice faders */}
-      <div className="grid grid-cols-6 gap-1 px-1 py-1.5 rounded border border-[var(--monk-border)] bg-[var(--monk-well)]/60">
+      <div className="grid grid-cols-6 gap-1 px-1 py-1.5 rounded border border-[var(--knom-border)] bg-[var(--knom-well)]/60">
         {cluster.faders.map((val, vi) => (
           <Fader
             key={vi}

@@ -50,14 +50,14 @@ export function TutorialOverlay({ open, onClose, onOpen3D, onTriggerChord }: Tut
       <div
         role="dialog"
         aria-label="Beginner tutorial"
-        className="pointer-events-auto w-full max-w-xl p-5 rounded-xl border border-[var(--monk-accent)] bg-[var(--monk-panel)] shadow-2xl"
+        className="pointer-events-auto w-full max-w-xl p-5 rounded-xl border border-[var(--knom-accent)] bg-[var(--knom-panel)] shadow-2xl"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--monk-accent)]">
+            <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--knom-accent)]">
               Interactive Guide · Step {step + 1} of {STEPS.length}
             </div>
-            <h3 className="font-display text-base font-semibold text-[var(--monk-text)] mt-1">
+            <h3 className="font-display text-base font-semibold text-[var(--knom-text)] mt-1">
               {current.title}
             </h3>
           </div>
@@ -65,23 +65,23 @@ export function TutorialOverlay({ open, onClose, onOpen3D, onTriggerChord }: Tut
             type="button"
             aria-label="Close tutorial"
             onClick={onClose}
-            className="p-1 text-[var(--monk-text-muted)] hover:text-[var(--monk-text)]"
+            className="p-1 text-[var(--knom-text-muted)] hover:text-[var(--knom-text)]"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <p className="text-xs leading-relaxed text-[var(--monk-text-muted)] mt-2.5">
+        <p className="text-xs leading-relaxed text-[var(--knom-text-muted)] mt-2.5">
           {current.body}
         </p>
 
-        <div className="flex items-center justify-between gap-3 mt-4 pt-3 border-t border-[var(--monk-border)]">
+        <div className="flex items-center justify-between gap-3 mt-4 pt-3 border-t border-[var(--knom-border)]">
           <div className="flex items-center gap-2">
             {current.actionKey === 'chord' && (
               <button
                 type="button"
                 onClick={onTriggerChord}
-                className="px-3 py-1.5 rounded border border-[var(--monk-accent)] text-[11px] font-medium text-[var(--monk-accent)] hover:bg-[var(--monk-accent-soft)]"
+                className="px-3 py-1.5 rounded border border-[var(--knom-accent)] text-[11px] font-medium text-[var(--knom-accent)] hover:bg-[var(--knom-accent-soft)]"
               >
                 {current.actionLabel}
               </button>
@@ -93,7 +93,7 @@ export function TutorialOverlay({ open, onClose, onOpen3D, onTriggerChord }: Tut
                   onOpen3D();
                   onClose();
                 }}
-                className="px-3 py-1.5 rounded border border-[var(--monk-accent)] text-[11px] font-medium text-[var(--monk-accent)] hover:bg-[var(--monk-accent-soft)]"
+                className="px-3 py-1.5 rounded border border-[var(--knom-accent)] text-[11px] font-medium text-[var(--knom-accent)] hover:bg-[var(--knom-accent-soft)]"
               >
                 {current.actionLabel}
               </button>
@@ -105,7 +105,7 @@ export function TutorialOverlay({ open, onClose, onOpen3D, onTriggerChord }: Tut
               type="button"
               disabled={step === 0}
               onClick={() => setStep((s) => Math.max(0, s - 1))}
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded border border-[var(--monk-border-strong)] text-xs text-[var(--monk-text-muted)] hover:text-[var(--monk-text)] disabled:opacity-35"
+              className="flex items-center gap-1 px-2.5 py-1.5 rounded border border-[var(--knom-border-strong)] text-xs text-[var(--knom-text-muted)] hover:text-[var(--knom-text)] disabled:opacity-35"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
               Back
@@ -114,7 +114,7 @@ export function TutorialOverlay({ open, onClose, onOpen3D, onTriggerChord }: Tut
               <button
                 type="button"
                 onClick={() => setStep((s) => s + 1)}
-                className="flex items-center gap-1 px-3 py-1.5 rounded bg-[var(--monk-accent)] text-white text-xs font-semibold hover:opacity-90"
+                className="flex items-center gap-1 px-3 py-1.5 rounded bg-[var(--knom-accent)] text-white text-xs font-semibold hover:opacity-90"
               >
                 Next
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -123,7 +123,7 @@ export function TutorialOverlay({ open, onClose, onOpen3D, onTriggerChord }: Tut
               <button
                 type="button"
                 onClick={onClose}
-                className="px-3 py-1.5 rounded bg-[var(--monk-accent)] text-white text-xs font-semibold hover:opacity-90"
+                className="px-3 py-1.5 rounded bg-[var(--knom-accent)] text-white text-xs font-semibold hover:opacity-90"
               >
                 Start Playing
               </button>

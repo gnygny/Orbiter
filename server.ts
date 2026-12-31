@@ -57,8 +57,8 @@ app.post('/api/generate-preset', async (req, res) => {
       model: 'gemini-helium',
       store: false,
       system_instruction:
-        'You are a master acoustic synthesizer sound designer for Monk, a microtonal ambient machine with 3 harmonic drone clusters, an expressive FM Voice 1, a tonal Atmosphere bed, dual filters, a 16x16 spatial orbiter, and 4 FX slots (chorus, delay, cloud, reverb). Return a JSON patch recipe matching the user prompt mood.',
-      input: `Design a Monk ambient synthesizer preset for: "${prompt.slice(0, 400)}"`,
+        'You are a master acoustic synthesizer sound designer for Knom, a microtonal ambient machine with 3 harmonic drone clusters, an expressive FM Voice 1, a tonal Atmosphere bed, dual filters, a 16x16 spatial orbiter, and 4 FX slots (chorus, delay, cloud, reverb). Return a JSON patch recipe matching the user prompt mood.',
+      input: `Design a Knom ambient synthesizer preset for: "${prompt.slice(0, 400)}"`,
       response_format: {
         type: 'text',
         mime_type: 'application/json',
@@ -136,7 +136,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Monk Studio server running at http://localhost:${PORT}`);
+    console.log(`Knom Studio server running at http://localhost:${PORT}`);
   });
 }
 

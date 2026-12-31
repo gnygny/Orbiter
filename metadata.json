@@ -1,5 +1,5 @@
 {
-  "name": "Monk",
+  "name": "Knom",
   "description": "Microtonal ambient machine with three harmonic drone clusters, fretless capacitive touchplate, 16x16 spatial orbiter, real-time 3D FM visualizer, 250 factory presets, Web MIDI, AI sound generator, and 24-bit stem export.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

@@ -764,7 +764,7 @@ export function Visualizer3D({ config, getTelemetry, onChangeConfig, onClose }: 
       <div className="relative z-10 flex items-center justify-between px-5 py-4 pointer-events-none">
         <div className="pointer-events-auto flex items-center gap-3 px-3.5 py-2 rounded-lg bg-[#161412]/90 border border-white/10">
           <span className="font-display text-sm font-semibold tracking-wide text-[#f0ece5]">
-            Monk 3D Stage
+            Knom 3D Stage
           </span>
           <span className="text-white/25">·</span>
           <span className="text-xs text-[#a69e94]">Real-time FM &amp; Spatial Spectrum</span>
@@ -895,7 +895,7 @@ export function Visualizer3D({ config, getTelemetry, onChangeConfig, onClose }: 
                   step={0.1}
                   value={config.reactivity}
                   onChange={(e) => onChangeConfig({ reactivity: Number(e.target.value) })}
-                  className="monk-range w-20"
+                  className="knom-range w-20"
                 />
               </label>
             </div>

@@ -9,7 +9,7 @@ import {
   type ClusterMode,
   type ClusterState,
   type FxSlot,
-  type MonkPatch,
+  type KnomPatch,
   type OrbiterMode,
   type PresetCategory,
   type StemCoords,
@@ -96,8 +96,8 @@ const WORLD_CONFIG: Record<
     nouns: string[];
     scales: string[];
     clusterEngines: ClusterState['engine'][];
-    voiceEngines: MonkPatch['voice1']['engine'][];
-    textures: MonkPatch['atmosphere']['texture'][];
+    voiceEngines: KnomPatch['voice1']['engine'][];
+    textures: KnomPatch['atmosphere']['texture'][];
     orbiterModes: OrbiterMode[];
     voicings: VoicingMode[];
     modes: ClusterMode[];
@@ -282,8 +282,8 @@ function buildCluster(
   };
 }
 
-function generateFactoryPresets(): MonkPatch[] {
-  const presets: MonkPatch[] = [];
+function generateFactoryPresets(): KnomPatch[] {
+  const presets: KnomPatch[] = [];
   const usedNames = new Set<string>();
   let globalIdx = 1;
 
@@ -318,7 +318,7 @@ function generateFactoryPresets(): MonkPatch[] {
       fx[3].mix = isCathedral ? range(rng, 0.58, 0.82) : range(rng, 0.32, 0.68);
       fx[3].param1 = isCathedral ? range(rng, 0.75, 0.96) : range(rng, 0.45, 0.86);
 
-      const patch: MonkPatch = {
+      const patch: KnomPatch = {
         id: `factory-${String(idx).padStart(3, '0')}`,
         index: idx,
         name,
@@ -414,14 +414,14 @@ function generateFactoryPresets(): MonkPatch[] {
   return presets;
 }
 
-export const FACTORY_PRESETS: MonkPatch[] = generateFactoryPresets();
+export const FACTORY_PRESETS: KnomPatch[] = generateFactoryPresets();
 
-// Default starting patch: index 97 ("Hypnotic Sub Pulse") — matches iconic Monk console
-export const INITIAL_PRESET: MonkPatch =
+// Default starting patch: index 97 ("Hypnotic Sub Pulse") — matches iconic Knom console
+export const INITIAL_PRESET: KnomPatch =
   FACTORY_PRESETS.find((p) => p.index === 97) ?? FACTORY_PRESETS[0];
 
-export function clonePatch(patch: MonkPatch): MonkPatch {
-  return JSON.parse(JSON.stringify(patch)) as MonkPatch;
+export function clonePatch(patch: KnomPatch): KnomPatch {
+  return JSON.parse(JSON.stringify(patch)) as KnomPatch;
 }
 
 export interface RandomizeLocks {
@@ -442,10 +442,10 @@ const MUTATION_NOUNS = [
 ];
 
 export function mutatePatch(
-  base: MonkPatch,
+  base: KnomPatch,
   seed: number = Date.now(),
   locks: RandomizeLocks = {},
-): MonkPatch {
+): KnomPatch {
   const rng = mulberry32(seed);
   const next = clonePatch(base);
 

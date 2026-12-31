@@ -1,9 +1,9 @@
-// Capacitor configuration for building Monk as a native Android APK/AAB (no Electron).
+// Capacitor configuration for building Knom as a native Android APK/AAB (no Electron).
 // GitHub Actions installs @capacitor/cli and @capacitor/android during the Android build job
 // so the web workspace stays lean while compiling a full Android Studio / Gradle project.
 const config = {
-  appId: 'io.monksynth.app',
-  appName: 'Monk',
+  appId: 'io.knomsynth.app',
+  appName: 'Knom',
   webDir: 'dist',
   backgroundColor: '#0d0c0b',
   android: {

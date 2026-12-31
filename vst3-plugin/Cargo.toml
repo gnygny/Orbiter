@@ -3,15 +3,15 @@ members = [".", "xtask"]
 resolver = "2"
 
 [package]
-name = "monk_vst3"
+name = "knom_vst3"
 version = "1.0.0"
 edition = "2021"
-authors = ["Monk Audio"]
+authors = ["Knom Audio"]
 license = "GPL-3.0-or-later"
-description = "Monk — Microtonal Ambient Machine (VST3 & CLAP Synthesizer Plugin)"
+description = "Knom — Microtonal Ambient Machine (VST3 & CLAP Synthesizer Plugin)"
 
 [lib]
-name = "monk_vst3"
+name = "knom_vst3"
 crate-type = ["cdylib", "lib"]
 
 [dependencies]

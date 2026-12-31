@@ -60,7 +60,7 @@ pub fn microtonal_midi_to_freq(note: u8, root_semitone: i32, scale: MicroScale) 
 }
 
 #[derive(Params)]
-pub struct MonkParams {
+pub struct KnomParams {
     #[id = "master"]
     pub master: FloatParam,
     #[id = "scale"]
@@ -95,7 +95,7 @@ pub struct MonkParams {
     pub reverb_decay: FloatParam,
 }
 
-impl Default for MonkParams {
+impl Default for KnomParams {
     fn default() -> Self {
         Self {
             master: FloatParam::new("Master", 0.72, FloatRange::Linear { min: 0.0, max: 1.0 })
@@ -191,8 +191,8 @@ impl DelayLine {
     }
 }
 
-pub struct MonkVst3 {
-    params: Arc<MonkParams>,
+pub struct KnomVst3 {
+    params: Arc<KnomParams>,
     sample_rate: f32,
     voices: [Voice; NUM_VOICES],
     drone_phases: [f32; NUM_DRONES],
@@ -205,10 +205,10 @@ pub struct MonkVst3 {
     reverb_lines: [DelayLine; 4],
 }
 
-impl Default for MonkVst3 {
+impl Default for KnomVst3 {
     fn default() -> Self {
         Self {
-            params: Arc::new(MonkParams::default()),
+            params: Arc::new(KnomParams::default()),
             sample_rate: 48_000.0,
             voices: [Voice::default(); NUM_VOICES],
             drone_phases: [0.0; NUM_DRONES],
@@ -228,7 +228,7 @@ impl Default for MonkVst3 {
     }
 }
 
-impl MonkVst3 {
+impl KnomVst3 {
     fn allocate_voice(&mut self, note: u8, channel: u8, velocity: f32, freq: f32) {
         let mut target_idx = 0;
         let mut found_free = false;
@@ -281,11 +281,11 @@ impl MonkVst3 {
     }
 }
 
-impl Plugin for MonkVst3 {
-    const NAME: &'static str = "Monk";
-    const VENDOR: &'static str = "Monk Audio";
-    const URL: &'static str = "https://github.com/monk-audio/monk";
-    const EMAIL: &'static str = "hello@monksynth.io";
+impl Plugin for KnomVst3 {
+    const NAME: &'static str = "Knom";
+    const VENDOR: &'static str = "Knom Audio";
+    const URL: &'static str = "https://github.com/knom-audio/knom";
+    const EMAIL: &'static str = "hello@knomsynth.io";
     const VERSION: &'static str = env!("CARGO_PKG_VERSION");
 
     const AUDIO_IO_LAYOUTS: &'static [AudioIOLayout] = &[AudioIOLayout {
@@ -461,8 +461,8 @@ impl Plugin for MonkVst3 {
     }
 }
 
-impl ClapPlugin for MonkVst3 {
-    const CLAP_ID: &'static str = "io.monksynth.monk";
+impl ClapPlugin for KnomVst3 {
+    const CLAP_ID: &'static str = "io.knomsynth.knom";
     const CLAP_DESCRIPTION: Option<&'static str> = Some("Microtonal ambient synthesizer with harmonic drone clusters, FM voice, and spatial orbiter");
     const CLAP_MANUAL_URL: Option<&'static str> = Some(Self::URL);
     const CLAP_SUPPORT_URL: Option<&'static str> = Some(Self::URL);
@@ -473,8 +473,8 @@ impl ClapPlugin for MonkVst3 {
     ];
 }
 
-impl Vst3Plugin for MonkVst3 {
-    const VST3_CLASS_ID: [u8; 16] = *b"MonkMicroAmbSyn!";
+impl Vst3Plugin for KnomVst3 {
+    const VST3_CLASS_ID: [u8; 16] = *b"KnomMicroAmbSyn!";
     const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] = &[
         Vst3SubCategory::Instrument,
         Vst3SubCategory::Synth,
@@ -482,8 +482,8 @@ impl Vst3Plugin for MonkVst3 {
     ];
 }
 
-nih_export_clap!(MonkVst3);
-nih_export_vst3!(MonkVst3);
+nih_export_clap!(KnomVst3);
+nih_export_vst3!(KnomVst3);
 
 #[cfg(test)]
 mod tests {

@@ -19,7 +19,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '26'
-          cache: 'npm'
 
       - name: Setup Java 21 (Temurin)
         uses: actions/setup-java@v4
@@ -61,14 +60,14 @@ jobs:
       - name: Rename APKs for download
         run: |
           mkdir -p out-apk
-          cp android/app/build/outputs/apk/debug/app-debug.apk out-apk/Monk-debug.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk out-apk/Knom-debug.apk
           if [ -f android/app/build/outputs/apk/release/app-release-unsigned.apk ]; then
-            cp android/app/build/outputs/apk/release/app-release-unsigned.apk out-apk/Monk-release-unsigned.apk
+            cp android/app/build/outputs/apk/release/app-release-unsigned.apk out-apk/Knom-release-unsigned.apk
           fi
 
       - name: Upload Android APK artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: Monk-Android-APK
+          name: Knom-Android-APK
           path: out-apk/*.apk
           retention-days: 30

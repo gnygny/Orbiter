@@ -177,7 +177,7 @@ export interface KeyboardConfig {
   filterStrip: number; // 0..1
 }
 
-export interface MonkPatch {
+export interface KnomPatch {
   id: string;
   index: number;
   name: string;
