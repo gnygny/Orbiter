@@ -1,0 +1,74 @@
+name: Release Android (.apk)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-android:
+    name: Android APK (Capacitor + Gradle)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 26 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          cache: 'npm'
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install JS dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Verify lint & tests
+        run: |
+          npm run lint
+          npm test
+
+      - name: Build web frontend (dist/)
+        run: npm run build:web
+
+      - name: Install Capacitor CLI & Android runtime (CI only)
+        run: npm install --no-save @capacitor/core@latest @capacitor/cli@latest @capacitor/android@latest
+
+      - name: Generate & sync Android project
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Ensure Gradle wrapper is executable
+        run: chmod +x android/gradlew
+
+      - name: Build Debug & Unsigned Release APKs
+        working-directory: android
+        run: ./gradlew assembleDebug assembleRelease
+
+      - name: Rename APKs for download
+        run: |
+          mkdir -p out-apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk out-apk/Monk-debug.apk
+          if [ -f android/app/build/outputs/apk/release/app-release-unsigned.apk ]; then
+            cp android/app/build/outputs/apk/release/app-release-unsigned.apk out-apk/Monk-release-unsigned.apk
+          fi
+
+      - name: Upload Android APK artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Monk-Android-APK
+          path: out-apk/*.apk
+          retention-days: 30

@@ -1,0 +1,23 @@
+[workspace]
+members = [".", "xtask"]
+resolver = "2"
+
+[package]
+name = "monk_vst3"
+version = "1.0.0"
+edition = "2021"
+authors = ["Monk Audio"]
+license = "GPL-3.0-or-later"
+description = "Monk — Microtonal Ambient Machine (VST3 & CLAP Synthesizer Plugin)"
+
+[lib]
+name = "monk_vst3"
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+nih_plug = { git = "https://github.com/robbert-vdh/nih-plug.git", features = ["vst3"] }
+
+[profile.release]
+lto = "thin"
+strip = "symbols"
+opt-level = 3
